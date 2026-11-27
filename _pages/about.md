@@ -3,6 +3,15 @@ layout: about
 title: Sobre
 page_id: about
 permalink: /
+description: 'Portfólio profissional e acadêmico de Pablo Diego Pereira: Economista
+  (UFRJ), Assessor de Investimentos (ANCORD), Especialista em Data Science (USP) e
+  Mestrando em Engenharia de Produção e Sistemas Computacionais (UFF/MESC).'
+description_pt: 'Portfólio profissional e acadêmico de Pablo Diego Pereira: Economista
+  (UFRJ), Assessor de Investimentos (ANCORD), Especialista em Data Science (USP) e
+  Mestrando em Engenharia de Produção e Sistemas Computacionais (UFF/MESC).'
+description_en: 'Professional and academic portfolio of Pablo Diego Pereira: Economist
+  (UFRJ), Wealth & Investment Advisor (ANCORD), Data Science Specialist (USP), and
+  M.Sc. Student in Production Engineering and Computational Systems (UFF/MESC).'
 subtitle: Mestrando em Engenharia de Produção e Sistemas Computacionais (UFF/MESC)
   | MBA em Data Science & Analytics (USP/ESALQ) | Bacharel em Ciências Econômicas
   (UFRJ) | Pesquisa Operacional & Finanças Quantitativas
