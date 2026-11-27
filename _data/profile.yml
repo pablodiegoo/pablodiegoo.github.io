@@ -60,6 +60,10 @@ identifiers:
   buymeacoffee_username: pablodiego
   buymeacoffee_url: https://www.buymeacoffee.com/pablodiego
   visitor_badge_id: pablodiegoo.pablodiegoo
+advisory:
+  advisor_code: A69294
+  xp_account_pf_url: https://cadastro.xpi.com.br/passo/assessor/step1?assessor=A69294
+  xp_account_pj_url: https://cadastro.xpempresas.com.br/cadastro/mobile/inicio/?assessor=A69294
 quote:
   text:
     pt: Quem tem um 'porquê' para viver, pode suportar quase qualquer 'como'.

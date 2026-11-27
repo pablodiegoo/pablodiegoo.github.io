@@ -22,7 +22,7 @@ nav: false
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
       <div>
         <span class="font-bold text-slate-900 dark:text-slate-100">CREDENCIAMENTO REGULATÓRIO:</span>
-        ANCORD · Resolução CVM 178
+        ANCORD · Resolução CVM 178 · Assessor {{ site.data.profile.advisory.advisor_code }}
       </div>
       <div>
         <span class="font-bold text-slate-900 dark:text-slate-100">VÍNCULO SOCIETÁRIO:</span>
@@ -36,11 +36,11 @@ nav: false
   </div>
 
   <p class="lead text-slate-800 dark:text-slate-200 text-justify leading-relaxed mb-4">
-    O mercado financeiro pune o improviso, o excesso de negociação e as decisões fundamentadas em palpites ou no ruído diário das manchetes. Na assessoria de investimentos, a preservação e a expansão consistente do capital decorrem de um princípio elementar da economia: o alinhamento rigoroso entre custo de oportunidade, tolerância real a perdas e liquidez. Sem promessas fáceis. Com método e disciplina matemática.
+    O mercado financeiro pune o improviso, o excesso de giro e as decisões guiadas pelo ruído diário das notícias. Na assessoria de investimentos, a preservação e a expansão consistente do capital decorrem do alinhamento rigoroso entre custo de oportunidade, tolerância real a perdas e necessidade de liquidez, com método explícito e disciplina matemática.
   </p>
 
   <p class="text-slate-700 dark:text-slate-300 text-justify leading-relaxed mb-4">
-    Como economista formado pela Universidade Federal do Rio de Janeiro (UFRJ), sócio na Meta Investimentos e pesquisador em Pesquisa Operacional e Otimização Combinatória (UFF/MESC) com MBA em Data Science & Analytics (USP/ESALQ), estruturo a alocação de ativos a partir de fundamentos empíricos. Cada classe de ativos — títulos pós-fixados soberanos, títulos de inflação, crédito privado estruturado, fundos multimercados descorrelacionados, ações na B3 e ativos globais — cumpre um papel causal específico na carteira. O objetivo é maximizar o retorno esperado para o nível estrito de risco contratado, mitigando drawdowns severos e assegurando que o investidor atravesse os ciclos econômicos com serenidade.
+    Como economista formado pela Universidade Federal do Rio de Janeiro (UFRJ), sócio na Meta Investimentos e pesquisador em Pesquisa Operacional e Otimização Combinatória (UFF/MESC) com MBA em Data Science &amp; Analytics (USP/ESALQ), estruturo a alocação de ativos a partir de fundamentos empíricos. Cada classe de ativos (títulos pós-fixados soberanos, títulos de inflação, crédito privado estruturado, fundos multimercados descorrelacionados, ações na B3 e ativos globais) cumpre um papel específico na carteira para buscar o melhor retorno ajustado ao risco contratado.
   </p>
 </section>
 
@@ -50,15 +50,15 @@ nav: false
 
 <section class="mb-8">
   <h2 class="font-serif text-2xl font-bold text-slate-900 dark:text-slate-100 mb-3 border-b border-slate-200 dark:border-slate-800 pb-2">
-    Escopo de Atendimento: Nacional & Regional
+    Escopo de atendimento: nacional e regional
   </h2>
 
   <p class="text-slate-700 dark:text-slate-300 text-justify leading-relaxed mb-4">
-    A infraestrutura contemporânea de custódia e comunicação permite conduzir assessoria institucional de alta precisão em escala nacional. Atendemos investidores, grupos familiares e empresas em todo o Brasil, com reuniões virtuais periódicas, monitoramento de risco e acompanhamento contínuo de carteiras sem perda de profundidade técnica.
+    A infraestrutura atual de custódia e comunicação permite conduzir assessoria em escala nacional. Atendo investidores, grupos familiares e empresas em todo o Brasil, com reuniões periódicas por videoconferência, monitoramento de risco e acompanhamento contínuo das carteiras.
   </p>
 
   <p class="text-slate-700 dark:text-slate-300 text-justify leading-relaxed mb-4">
-    Paralelamente à capilaridade digital, mantemos presença física dedicada na Região dos Lagos do Estado do Rio de Janeiro. A base operacional está sediada em Araruama, com estrutura para atendimentos presenciais e consultorias estratégicas regulares também em Rio das Ostras e municípios vizinhos. Proximidade física e alcance tecnológico operam de forma integrada: o cliente escolhe a modalidade mais compatível com sua rotina executiva.
+    Em paralelo ao atendimento digital, mantenho base presencial na Região dos Lagos do Estado do Rio de Janeiro, com escritório em Araruama e agenda regular em Rio das Ostras e municípios vizinhos. Proximidade presencial e atendimento remoto operam de forma integrada para que cada cliente escolha o formato adequado à sua rotina.
   </p>
 </section>
 
@@ -69,114 +69,105 @@ nav: false
 {% include advisory_pillars.liquid %}
 
 <!-- ======================================================================= -->
-<!-- CANAIS DE CONTATO DIRETOS & AGENDAMENTO                                 -->
+<!-- FUNIL AUTÔNOMO: CONTATO DIRETO E ABERTURA DE CONTA XP (A69294)           -->
 <!-- ======================================================================= -->
 
-<section class="mb-10 p-6 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
-  <h2 class="font-serif text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-    Agendamento & Consulta Inicial
-  </h2>
-  <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-6 leading-relaxed">
-    Apresente a composição atual da sua carteira ou detalhe seus objetivos de alocação para um diagnóstico analítico estruturado, sem custo ou compromisso comercial inicial.
-  </p>
-
-  <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
-    <!-- WhatsApp CTA Button -->
-    <a
-      href="https://wa.me/5521979381580?text=Ol%C3%A1%2C%20Pablo.%20Gostaria%20de%20agendar%20uma%20conversa%20sobre%20assessoria%20de%20investimentos%20e%20aloca%C3%A7%C3%A3o%20de%20ativos."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="cta-whatsapp-btn"
-      aria-label="Conversar no WhatsApp sobre Assessoria de Investimentos"
-    >
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>Conversar no WhatsApp</span>
-    </a>
-
-    <!-- Corporate Email Link -->
-    <a
-      href="mailto:pablodiegoo@gmail.com?subject=Assessoria%20de%20Investimentos%20-%20Consulta"
-      class="cta-email-btn"
-      aria-label="Enviar e-mail para agendamento institucional"
-    >
-      <i class="fa-solid fa-envelope"></i>
-      <span>Contatar por E-mail</span>
-    </a>
-  </div>
-
-  <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-    Telefone institucional: +55 (21) 97938-1580 · Atendimento direto pelo titular
-  </div>
-</section>
-
-<!-- ======================================================================= -->
-<!-- SEAM MODULAR: FERRAMENTAS INTERATIVAS E CALCULADORAS                    -->
-<!-- ======================================================================= -->
-
-<section id="interactive-tools" class="interactive-tools-section mb-10">
-  <div class="investment-tools-container">
-    <div class="flex items-center justify-between gap-2 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">
+<section class="mb-10" aria-label="Canais de atendimento e abertura de conta">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Trilha 1: Contato direto com o assessor -->
+    <div class="p-6 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
       <div>
-        <span class="bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold tracking-wider">
-          Utilitários Analíticos
+        <span class="inline-block bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold tracking-wider mb-2">
+          Atendimento Direto
         </span>
-        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-slate-100 m-0 mt-1">
-          Ferramentas Quantitativas & Diagnósticos
-        </h3>
+        <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 mt-0">
+          Diagnóstico inicial e revisão de carteira
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+          Envie a composição atual da sua carteira ou seus objetivos de alocação para agendar uma conversa técnica diretamente com o titular, sem compromisso inicial.
+        </p>
       </div>
-      <span class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
-        Modelagem Econômica Aplicada
-      </span>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- Card 1: Diagnóstico de Resiliência Patrimonial -->
-      <div class="p-5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded font-mono text-[10px] font-bold">
-              DISPONÍVEL · 2 MIN
-            </span>
-            <i class="fa-solid fa-chart-pie text-slate-400 text-sm"></i>
-          </div>
-          <h4 class="font-serif text-base font-bold text-slate-900 dark:text-slate-100 mb-2">
-            Diagnóstico de Resiliência Patrimonial & Eficiência Fiscal
-          </h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            Simulador interativo de ciclo de vida que avalia a proteção contra choques inflacionários, mensura a destruição oculta de capital pelo arrasto tributário (come-cotas em fundos vs. ativos isentos) e gera seu Score de Resiliência com relatório executivo.
-          </p>
-        </div>
-        <div>
+      <div>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
           <a
-            href="{{ '/investimentos/diagnostico/' | relative_url }}"
-            class="inline-flex items-center justify-center gap-2 w-full py-2 px-3 text-xs font-semibold rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors text-center"
+            href="https://wa.me/5521979381580?text=Ol%C3%A1%2C%20Pablo.%20Gostaria%20de%20agendar%20uma%20conversa%20sobre%20assessoria%20de%20investimentos%20e%20aloca%C3%A7%C3%A3o%20de%20ativos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-whatsapp-btn"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_contact"
+            aria-label="Conversar no WhatsApp sobre Assessoria de Investimentos"
           >
-            <span>Iniciar Diagnóstico Gratuito</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Conversar no WhatsApp</span>
+          </a>
+
+          <a
+            href="mailto:pablodiegoo@gmail.com?subject=Assessoria%20de%20Investimentos%20-%20Consulta"
+            class="cta-email-btn"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_contact"
+            aria-label="Enviar e-mail para agendamento institucional"
+          >
+            <i class="fa-solid fa-envelope"></i>
+            <span>Contatar por E-mail</span>
           </a>
         </div>
+
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          Telefone direto: +55 (21) 97938-1580 · Atendimento pessoal pelo assessor
+        </div>
+      </div>
+    </div>
+
+    <!-- Trilha 2: Abertura direta de conta na XP sob código A69294 -->
+    <div class="p-6 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+      <div>
+        <span class="inline-block bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold tracking-wider mb-2">
+          Assessor XP · Código {{ site.data.profile.advisory.advisor_code }}
+        </span>
+        <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 mt-0">
+          Abertura direta de conta na XP Investimentos
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+          Se preferir iniciar seu cadastro de forma autônoma com vinculação direta ao meu código de assessor ({{ site.data.profile.advisory.advisor_code }}), selecione o tipo de conta abaixo:
+        </p>
       </div>
 
-      <!-- Card 2: Fronteira Eficiente de Markowitz -->
-      <div class="p-5 rounded-lg bg-slate-50/60 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 flex flex-col justify-between opacity-85">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded font-mono text-[10px] font-bold">
-              EM BREVE
-            </span>
-            <i class="fa-solid fa-bezier-curve text-slate-400 text-sm"></i>
-          </div>
-          <h4 class="font-serif text-base font-bold text-slate-900 dark:text-slate-100 mb-2">
-            Otimizador de Fronteira Eficiente & CVaR
-          </h4>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Módulo matemático fundamentado em Pesquisa Operacional para simulação da curva média-variância de Markowitz e estresse histórico de volatilidade contra índices de mercado (CDI, IMA-B, IBOV e S&P 500).
-          </p>
+      <div>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <a
+            href="{{ site.data.profile.advisory.xp_account_pf_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-slate-950 transition-colors no-underline shadow-sm"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_xp_onboarding"
+            data-handoff-target="xp_pf"
+            aria-label="Abrir conta XP Pessoa Física com código {{ site.data.profile.advisory.advisor_code }}"
+          >
+            <i class="fa-solid fa-user-check"></i>
+            <span>Abrir conta XP (Pessoa Física)</span>
+          </a>
+
+          <a
+            href="{{ site.data.profile.advisory.xp_account_pj_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-email-btn"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_xp_onboarding"
+            data-handoff-target="xp_pj"
+            aria-label="Abrir conta XP Pessoa Jurídica com código {{ site.data.profile.advisory.advisor_code }}"
+          >
+            <i class="fa-solid fa-building"></i>
+            <span>Abrir conta XP (Pessoa Jurídica)</span>
+          </a>
         </div>
-        <div>
-          <span class="inline-flex items-center justify-center w-full py-2 px-3 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60 rounded cursor-not-allowed text-center">
-            Em Calibração Algorítmica
-          </span>
+
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          Cadastro oficial XP Investimentos vinculado diretamente ao assessor {{ site.data.profile.advisory.advisor_code }}
         </div>
       </div>
     </div>
@@ -222,7 +213,7 @@ nav: false
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
       <div>
         <span class="font-bold text-slate-900 dark:text-slate-100">REGULATORY CREDENTIAL:</span>
-        ANCORD · CVM Resolution 178
+        ANCORD · CVM Resolution 178 · Advisor {{ site.data.profile.advisory.advisor_code }}
       </div>
       <div>
         <span class="font-bold text-slate-900 dark:text-slate-100">CORPORATE AFFILIATION:</span>
@@ -236,11 +227,11 @@ nav: false
   </div>
 
   <p class="lead text-slate-800 dark:text-slate-200 text-justify leading-relaxed mb-4">
-    Financial markets consistently penalize speculation, emotional overtrading, and decisions dictated by short-term media noise. In wealth and investment advisory, capital preservation and compound long-term growth stem from first principles: systematic alignment between opportunity cost, downside risk tolerance, and structural liquidity. No hollow marketing promises. Grounded in mathematical discipline and economic evidence.
+    Financial markets penalize improvisation, excessive turnover, and decisions guided by daily news noise. In wealth and investment advisory, capital preservation and long-term growth stem from aligning opportunity cost, downside risk tolerance, and liquidity needs through explicit methodology and mathematical discipline.
   </p>
 
   <p class="text-slate-700 dark:text-slate-300 text-justify leading-relaxed mb-4">
-    As an economist graduated from the Federal University of Rio de Janeiro (UFRJ), partner at Meta Investimentos, and graduate researcher in Operations Research and Combinatorial Optimization (UFF/MESC) with an MBA in Data Science & Analytics (USP/ESALQ), I design asset allocation strategies grounded in empirical econometric modeling. Each asset class — sovereign debt securities, inflation-linked bonds, structured private credit, uncorrelated multi-strategy funds, B3 equities, and offshore global assets — performs an explicit causal function within the portfolio. The objective is to maximize risk-adjusted expected return under strict loss constraints, insulating wealth from tail risk events.
+    As an economist graduated from the Federal University of Rio de Janeiro (UFRJ), partner at Meta Investimentos, and graduate researcher in Operations Research and Combinatorial Optimization (UFF/MESC) with an MBA in Data Science &amp; Analytics (USP/ESALQ), I structure asset allocation strategies grounded in empirical modeling. Each asset class (sovereign floating-rate bonds, inflation-linked securities, structured private credit, uncorrelated multi-strategy funds, B3 equities, and offshore global assets) serves a defined role in the portfolio to maximize risk-adjusted return within strict loss limits.
   </p>
 </section>
 
@@ -250,15 +241,15 @@ nav: false
 
 <section class="mb-8">
   <h2 class="font-serif text-2xl font-bold text-slate-900 dark:text-slate-100 mb-3 border-b border-slate-200 dark:border-slate-800 pb-2">
-    Scope of Service: Nationwide & Regional Reach
+    Scope of service: nationwide and regional reach
   </h2>
 
   <p class="text-slate-700 dark:text-slate-300 text-justify leading-relaxed mb-4">
-    Modern digital custody and communications infrastructure enable high-precision institutional advisory across Brazil. We provide regular portfolio governance, risk stress testing, and structured remote consultations to investors, families, and corporations nationwide without compromising analytical depth.
+    Current custody and communication infrastructure make it practical to deliver structured advisory across Brazil. I advise individual investors, family groups, and corporate treasuries nationwide through scheduled video reviews, risk monitoring, and ongoing portfolio follow-up.
   </p>
 
   <p class="text-slate-700 dark:text-slate-300 text-justify leading-relaxed mb-4">
-    Complementing our national reach, we maintain an active in-person advisory presence throughout Região dos Lagos in Rio de Janeiro state. Our primary operating base is established in Araruama, with regular scheduled meetings and strategic consultations in Rio das Ostras and neighboring commercial hubs. Face-to-face proximity and digital reach complement each other directly: clients select the format best suited to their operational schedule.
+    Alongside remote coverage, I maintain an in-person base in Região dos Lagos in Rio de Janeiro state, with an office in Araruama and regular meetings in Rio das Ostras and neighboring cities. Local availability and remote advisory work side by side so clients can choose the format that fits their schedule.
   </p>
 </section>
 
@@ -269,114 +260,105 @@ nav: false
 {% include advisory_pillars.liquid %}
 
 <!-- ======================================================================= -->
-<!-- CONTACT CHANNELS & CONSULTATION SCHEDULING                              -->
+<!-- AUTONOMOUS FUNNEL: DIRECT CONTACT & XP ACCOUNT OPENING (A69294)         -->
 <!-- ======================================================================= -->
 
-<section class="mb-10 p-6 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center">
-  <h2 class="font-serif text-2xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-    Consultation & Portfolio Review
-  </h2>
-  <p class="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-6 leading-relaxed">
-    Share your current portfolio distribution or outline your allocation objectives for a structured quantitative review, without initial commercial commitment.
-  </p>
-
-  <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
-    <!-- WhatsApp CTA Button -->
-    <a
-      href="https://wa.me/5521979381580?text=Hello%20Pablo.%20I%20would%20like%20to%20schedule%20a%20consultation%20regarding%20investment%20advisory%20and%20asset%20allocation."
-      target="_blank"
-      rel="noopener noreferrer"
-      class="cta-whatsapp-btn"
-      aria-label="Chat on WhatsApp regarding Wealth & Investment Advisory"
-    >
-      <i class="fa-brands fa-whatsapp"></i>
-      <span>Connect via WhatsApp</span>
-    </a>
-
-    <!-- Corporate Email Link -->
-    <a
-      href="mailto:pablodiegoo@gmail.com?subject=Investment%20Advisory%20Inquiry"
-      class="cta-email-btn"
-      aria-label="Send corporate email for institutional consultation"
-    >
-      <i class="fa-solid fa-envelope"></i>
-      <span>Contact via Email</span>
-    </a>
-  </div>
-
-  <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-    Direct office phone: +55 (21) 97938-1580 · Handled personally by the advisor
-  </div>
-</section>
-
-<!-- ======================================================================= -->
-<!-- MODULAR SEAM: INTERACTIVE TOOLS & CALCULATORS                           -->
-<!-- ======================================================================= -->
-
-<section id="interactive-tools" class="interactive-tools-section mb-10">
-  <div class="investment-tools-container">
-    <div class="flex items-center justify-between gap-2 mb-4 border-b border-slate-200 dark:border-slate-800 pb-2">
+<section class="mb-10" aria-label="Direct contact and XP account onboarding">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <!-- Track 1: Direct Advisor Contact -->
+    <div class="p-6 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
       <div>
-        <span class="bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold tracking-wider">
-          Analytical Utilities
+        <span class="inline-block bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold tracking-wider mb-2">
+          Direct Consultation
         </span>
-        <h3 class="font-serif text-lg font-bold text-slate-900 dark:text-slate-100 m-0 mt-1">
-          Quantitative Tools & Diagnostics
-        </h3>
+        <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 mt-0">
+          Initial review and portfolio consultation
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+          Share your current portfolio allocation or investment objectives to schedule a technical discussion directly with the advisor, with no initial commitment.
+        </p>
       </div>
-      <span class="text-xs font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
-        Applied Econometric Modeling
-      </span>
-    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      <!-- Card 1: Wealth Resilience Diagnostic -->
-      <div class="p-5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 px-2 py-0.5 rounded font-mono text-[10px] font-bold">
-              AVAILABLE · 2 MIN
-            </span>
-            <i class="fa-solid fa-chart-pie text-slate-400 text-sm"></i>
-          </div>
-          <h4 class="font-serif text-base font-bold text-slate-900 dark:text-slate-100 mb-2">
-            Wealth Resilience & Fiscal Drag Diagnostic
-          </h4>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            Interactive lifecycle simulation modeling downside inflation exposure, calculating compound capital erosion from mutual fund tax drag, and computing a formal Wealth Resilience Score with an executive brief.
-          </p>
-        </div>
-        <div>
+      <div>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
           <a
-            href="{{ '/investimentos/diagnostico/' | relative_url }}"
-            class="inline-flex items-center justify-center gap-2 w-full py-2 px-3 text-xs font-semibold rounded bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors text-center"
+            href="https://wa.me/5521979381580?text=Hello%20Pablo.%20I%20would%20like%20to%20schedule%20a%20consultation%20regarding%20investment%20advisory%20and%20asset%20allocation."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-whatsapp-btn"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_contact"
+            aria-label="Chat on WhatsApp regarding Wealth & Investment Advisory"
           >
-            <span>Launch Free Diagnostic</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>Connect via WhatsApp</span>
+          </a>
+
+          <a
+            href="mailto:pablodiegoo@gmail.com?subject=Investment%20Advisory%20Inquiry"
+            class="cta-email-btn"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_contact"
+            aria-label="Send email for institutional consultation"
+          >
+            <i class="fa-solid fa-envelope"></i>
+            <span>Contact via Email</span>
           </a>
         </div>
+
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          Direct office phone: +55 (21) 97938-1580 · Handled personally by the advisor
+        </div>
+      </div>
+    </div>
+
+    <!-- Track 2: Autonomous XP Account Opening under A69294 -->
+    <div class="p-6 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+      <div>
+        <span class="inline-block bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold tracking-wider mb-2">
+          XP Advisor · Code {{ site.data.profile.advisory.advisor_code }}
+        </span>
+        <h2 class="font-serif text-xl font-bold text-slate-900 dark:text-slate-100 mb-2 mt-0">
+          Direct XP Investimentos account opening
+        </h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+          If you prefer to start onboarding on your own, open your XP account directly linked to my advisor code ({{ site.data.profile.advisory.advisor_code }}) using the appropriate link below:
+        </p>
       </div>
 
-      <!-- Card 2: Markowitz Efficient Frontier -->
-      <div class="p-5 rounded-lg bg-slate-50/60 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 flex flex-col justify-between opacity-85">
-        <div>
-          <div class="flex items-center justify-between mb-2">
-            <span class="bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2 py-0.5 rounded font-mono text-[10px] font-bold">
-              COMING SOON
-            </span>
-            <i class="fa-solid fa-bezier-curve text-slate-400 text-sm"></i>
-          </div>
-          <h4 class="font-serif text-base font-bold text-slate-900 dark:text-slate-100 mb-2">
-            Markowitz Efficient Frontier & CVaR Engine
-          </h4>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-            Operations research mathematical module modeling mean-variance portfolio surfaces and historical tail risk stress testing across Brazilian and global asset benchmarks.
-          </p>
+      <div>
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <a
+            href="{{ site.data.profile.advisory.xp_account_pf_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-slate-950 transition-colors no-underline shadow-sm"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_xp_onboarding"
+            data-handoff-target="xp_pf"
+            aria-label="Open XP Individual Account with advisor code {{ site.data.profile.advisory.advisor_code }}"
+          >
+            <i class="fa-solid fa-user-check"></i>
+            <span>Open XP Account (Individual / PF)</span>
+          </a>
+
+          <a
+            href="{{ site.data.profile.advisory.xp_account_pj_url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-email-btn"
+            data-cta-track="advisory"
+            data-cta-location="investimentos_xp_onboarding"
+            data-handoff-target="xp_pj"
+            aria-label="Open XP Corporate Account with advisor code {{ site.data.profile.advisory.advisor_code }}"
+          >
+            <i class="fa-solid fa-building"></i>
+            <span>Open XP Account (Corporate / PJ)</span>
+          </a>
         </div>
-        <div>
-          <span class="inline-flex items-center justify-center w-full py-2 px-3 text-xs font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/60 rounded cursor-not-allowed text-center">
-            Under Calibration
-          </span>
+
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+          Official XP Investimentos onboarding linked directly to advisor {{ site.data.profile.advisory.advisor_code }}
         </div>
       </div>
     </div>
@@ -389,7 +371,7 @@ nav: false
 
 <footer class="regulatory-disclaimer-box">
   <div class="font-bold font-mono text-xs text-slate-900 dark:text-slate-200 mb-2 uppercase">
-    Mandatory Regulatory Disclosure & Legal Notice (CVM Resolution 178)
+    Mandatory Regulatory Disclosure &amp; Legal Notice (CVM Resolution 178)
   </div>
   <p class="mb-2">
     <strong>Accreditation and Regulatory Framework:</strong> Pablo Diego de Albuquerque Pereira is an accredited Investment Advisor certified by ANCORD and registered with the Brazilian Securities and Exchange Commission (CVM), operating under strict adherence to <strong>CVM Resolution 178</strong> as partner at Meta Investimentos, an authorized investment advisory firm affiliated with XP Investimentos CCTVM S/A.
