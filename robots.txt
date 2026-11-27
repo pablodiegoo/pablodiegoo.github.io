@@ -1,6 +1,15 @@
 ---
 permalink: /robots.txt
 ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Disallow:
 
