@@ -43,6 +43,18 @@
     return hostname === domain || hostname.endsWith("." + domain);
   }
 
+  function matchesUserProfilePath(path, prefix) {
+    return path === prefix || path.startsWith(prefix + "/");
+  }
+
+  function matchesHostRule(host, path, domains, pathPrefix) {
+    const domainMatched = domains.some(function (domain) {
+      return isAllowedDomain(host, domain);
+    });
+    if (!domainMatched) return false;
+    return !pathPrefix || matchesUserProfilePath(path, pathPrefix);
+  }
+
   function resolveTrack(el) {
     return (el && typeof el.getAttribute === "function" && el.getAttribute("data-cta-track")) || "general";
   }
@@ -62,14 +74,72 @@
     );
   }
 
+  function buildContactParams(anchor, href) {
+    const params = {
+      track: resolveTrack(anchor),
+      cta_location: resolveLocation(anchor),
+    };
+    if (href) {
+      params.link_url = href;
+    }
+    return params;
+  }
+
+  const CREDENTIAL_RULES = [
+    { domain: "lattes.cnpq.br", type: "lattes" },
+    { domain: "orcid.org", type: "orcid" },
+    { domain: "ancord.org.br", type: "ancord" },
+    { domain: "cvm.gov.br", type: "cvm" },
+    { domain: "kaggle.com", pathPrefix: "/pablodiegoo", type: "kaggle" },
+    { domain: "github.com", pathPrefix: "/pablodiegoo", type: "github_profile" },
+  ];
+
+  const OUTBOUND_TRACK_RULES = [
+    {
+      domains: ["cadastro.xpi.com.br"],
+      event: "advisory_handoff",
+      buildParams: function (anchor, href) {
+        return {
+          handoff_target: "xp_pf",
+          cta_location: resolveLocation(anchor),
+          link_url: href,
+        };
+      },
+    },
+    {
+      domains: ["cadastro.xpempresas.com.br"],
+      event: "advisory_handoff",
+      buildParams: function (anchor, href) {
+        return {
+          handoff_target: "xp_pj",
+          cta_location: resolveLocation(anchor),
+          link_url: href,
+        };
+      },
+    },
+    {
+      domains: ["wa.me", "api.whatsapp.com", "web.whatsapp.com"],
+      event: "contact_whatsapp",
+      buildParams: buildContactParams,
+    },
+    {
+      domains: ["linkedin.com"],
+      pathPrefix: "/in/pablodiegoo",
+      event: "contact_linkedin",
+      buildParams: buildContactParams,
+    },
+  ];
+
+  const PUBLICATION_ACTIONS = [
+    { selector: ".abstract.action-btn-pill", action: "toggle_abstract" },
+    { selector: ".bibtex.action-btn-pill", action: "toggle_bibtex" },
+  ];
+
   function resolveCredentialType(host, path) {
-    if (isAllowedDomain(host, "lattes.cnpq.br")) return "lattes";
-    if (isAllowedDomain(host, "orcid.org")) return "orcid";
-    if (isAllowedDomain(host, "ancord.org.br")) return "ancord";
-    if (isAllowedDomain(host, "cvm.gov.br")) return "cvm";
-    if (isAllowedDomain(host, "kaggle.com") && path.startsWith("/pablodiegoo")) return "kaggle";
-    if (isAllowedDomain(host, "github.com") && path.startsWith("/pablodiegoo")) return "github_profile";
-    return null;
+    const match = CREDENTIAL_RULES.find(function (rule) {
+      return matchesHostRule(host, path, [rule.domain], rule.pathPrefix);
+    });
+    return match ? match.type : null;
   }
 
   function trackFeaturedProject(target) {
@@ -97,10 +167,7 @@
 
     const href = anchor.getAttribute("href") || "";
     if (href.trim().toLowerCase().startsWith("mailto:")) {
-      sendEvent("contact_email", {
-        track: resolveTrack(anchor),
-        cta_location: resolveLocation(anchor),
-      });
+      sendEvent("contact_email", buildContactParams(anchor));
       return;
     }
 
@@ -116,43 +183,11 @@
     const host = parsedUrl.hostname.toLowerCase();
     const path = parsedUrl.pathname.toLowerCase();
 
-    if (isAllowedDomain(host, "cadastro.xpi.com.br")) {
-      sendEvent("advisory_handoff", {
-        handoff_target: "xp_pf",
-        cta_location: resolveLocation(anchor),
-        link_url: href,
-      });
-      return;
-    }
-
-    if (isAllowedDomain(host, "cadastro.xpempresas.com.br")) {
-      sendEvent("advisory_handoff", {
-        handoff_target: "xp_pj",
-        cta_location: resolveLocation(anchor),
-        link_url: href,
-      });
-      return;
-    }
-
-    if (
-      isAllowedDomain(host, "wa.me") ||
-      isAllowedDomain(host, "api.whatsapp.com") ||
-      isAllowedDomain(host, "web.whatsapp.com")
-    ) {
-      sendEvent("contact_whatsapp", {
-        track: resolveTrack(anchor),
-        cta_location: resolveLocation(anchor),
-        link_url: href,
-      });
-      return;
-    }
-
-    if (isAllowedDomain(host, "linkedin.com") && path.startsWith("/in/pablodiegoo")) {
-      sendEvent("contact_linkedin", {
-        track: resolveTrack(anchor),
-        cta_location: resolveLocation(anchor),
-        link_url: href,
-      });
+    const matchedRule = OUTBOUND_TRACK_RULES.find(function (rule) {
+      return matchesHostRule(host, path, rule.domains, rule.pathPrefix);
+    });
+    if (matchedRule) {
+      sendEvent(matchedRule.event, matchedRule.buildParams(anchor, href));
       return;
     }
 
@@ -211,25 +246,17 @@
       }
 
       // 3. Publication Interactions (Abstracts & BibTeX)
-      const abstractBtn = target.closest(".abstract.action-btn-pill");
-      if (abstractBtn) {
-        const pubItem = abstractBtn.closest(".pub-item");
-        const pubKey = pubItem ? pubItem.id : "unknown";
-        sendEvent("explore_publication", {
-          action: "toggle_abstract",
-          publication_id: pubKey,
-        });
-      }
-
-      const bibtexBtn = target.closest(".bibtex.action-btn-pill");
-      if (bibtexBtn) {
-        const pubItem = bibtexBtn.closest(".pub-item");
-        const pubKey = pubItem ? pubItem.id : "unknown";
-        sendEvent("explore_publication", {
-          action: "toggle_bibtex",
-          publication_id: pubKey,
-        });
-      }
+      PUBLICATION_ACTIONS.forEach(function (pubAction) {
+        const btn = target.closest(pubAction.selector);
+        if (btn) {
+          const pubItem = btn.closest(".pub-item");
+          const pubKey = pubItem ? pubItem.id : "unknown";
+          sendEvent("explore_publication", {
+            action: pubAction.action,
+            publication_id: pubKey,
+          });
+        }
+      });
 
       // 4. Featured Project Cards
       trackFeaturedProject(target);
@@ -240,9 +267,8 @@
   }
 
   function cleanUtmParams() {
+    if (!isProductionHost()) return;
     if (
-      typeof window === "undefined" ||
-      !window.location ||
       !window.history ||
       typeof window.history.replaceState !== "function"
     ) {
@@ -280,6 +306,7 @@
   }
 
   function scheduleUtmCleanup() {
+    if (!isProductionHost()) return;
     setTimeout(cleanUtmParams, 0);
   }
 

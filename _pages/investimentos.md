@@ -11,6 +11,10 @@ description_en: Specialized advisory under CVM Resolution 178, strategic asset a
 nav: false
 ---
 
+{% assign advisory_wa = site.whatsapp_number | default: '5521979381580' %}
+{% assign advisory_email = site.data.profile.contacts.email_primary | default: site.email | default: 'pablodiegoo@gmail.com' %}
+{% assign advisory_phone = site.data.profile.contacts.phone | default: '+55 (21) 97938-1580' %}
+
 {% if site.active_lang == "pt-br" %}
 
 <!-- ======================================================================= -->
@@ -19,7 +23,7 @@ nav: false
 
 <section class="mb-8">
   <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-6">
-    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
       <div>
         <span class="font-bold text-slate-900 dark:text-slate-100">CREDENCIAMENTO REGULATÓRIO:</span>
         ANCORD · Resolução CVM 178 · Assessor {{ site.data.profile.advisory.advisor_code }}
@@ -91,7 +95,7 @@ nav: false
       <div>
         <div class="flex flex-wrap items-center gap-3 mb-3">
           <a
-            href="https://wa.me/5521979381580?text=Ol%C3%A1%2C%20Pablo.%20Gostaria%20de%20agendar%20uma%20conversa%20sobre%20assessoria%20de%20investimentos%20e%20aloca%C3%A7%C3%A3o%20de%20ativos."
+            href="https://wa.me/{{ advisory_wa }}?text=Ol%C3%A1%2C%20Pablo.%20Gostaria%20de%20agendar%20uma%20conversa%20sobre%20assessoria%20de%20investimentos%20e%20aloca%C3%A7%C3%A3o%20de%20ativos."
             target="_blank"
             rel="noopener noreferrer"
             class="cta-whatsapp-btn"
@@ -104,7 +108,7 @@ nav: false
           </a>
 
           <a
-            href="mailto:pablodiegoo@gmail.com?subject=Assessoria%20de%20Investimentos%20-%20Consulta"
+            href="mailto:{{ advisory_email }}?subject=Assessoria%20de%20Investimentos%20-%20Consulta"
             class="cta-email-btn"
             data-cta-track="advisory"
             data-cta-location="investimentos_contact"
@@ -115,8 +119,8 @@ nav: false
           </a>
         </div>
 
-        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-          Telefone direto: +55 (21) 97938-1580 · Atendimento pessoal pelo assessor
+        <div class="text-xs font-mono text-slate-700 dark:text-slate-300">
+          Telefone direto: {{ advisory_phone }} · Atendimento pessoal pelo assessor
         </div>
       </div>
     </div>
@@ -141,7 +145,7 @@ nav: false
             href="{{ site.data.profile.advisory.xp_account_pf_url }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-slate-950 transition-colors no-underline shadow-sm"
+            class="cta-advisory-primary-btn"
             data-cta-track="advisory"
             data-cta-location="investimentos_xp_onboarding"
             data-handoff-target="xp_pf"
@@ -166,7 +170,7 @@ nav: false
           </a>
         </div>
 
-        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div class="text-xs font-mono text-slate-600 dark:text-slate-300">
           Cadastro oficial XP Investimentos vinculado diretamente ao assessor {{ site.data.profile.advisory.advisor_code }}
         </div>
       </div>
@@ -197,7 +201,7 @@ nav: false
   <p class="mb-2">
     <strong>Aviso de Risco de Mercado:</strong> Os investimentos nos mercados financeiro e de capitais envolvem riscos de volatilidade, liquidez e crédito dos emissores, podendo acarretar oscilações e perda parcial ou total do capital investido. Rentabilidade passada não representa garantia nem promessa de rentabilidade futura. As decisões finais de aplicação, resgate e alocação cabem exclusivamente ao investidor após a verificação da adequação dos produtos ao seu perfil de risco (Suitability).
   </p>
-  <div class="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
+  <div class="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
     Entidade canônica registrada no grafo Schema.org: <a href="https://pablodiegoo.github.io/#financial-service" class="text-blue-700 dark:text-blue-400 underline">FinancialService (#financial-service)</a>
   </div>
 </footer>
@@ -210,7 +214,7 @@ nav: false
 
 <section class="mb-8">
   <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 mb-6">
-    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-700 dark:text-slate-300">
       <div>
         <span class="font-bold text-slate-900 dark:text-slate-100">REGULATORY CREDENTIAL:</span>
         ANCORD · CVM Resolution 178 · Advisor {{ site.data.profile.advisory.advisor_code }}
@@ -282,7 +286,7 @@ nav: false
       <div>
         <div class="flex flex-wrap items-center gap-3 mb-3">
           <a
-            href="https://wa.me/5521979381580?text=Hello%20Pablo.%20I%20would%20like%20to%20schedule%20a%20consultation%20regarding%20investment%20advisory%20and%20asset%20allocation."
+            href="https://wa.me/{{ advisory_wa }}?text=Hello%20Pablo.%20I%20would%20like%20to%20schedule%20a%20consultation%20regarding%20investment%20advisory%20and%20asset%20allocation."
             target="_blank"
             rel="noopener noreferrer"
             class="cta-whatsapp-btn"
@@ -295,7 +299,7 @@ nav: false
           </a>
 
           <a
-            href="mailto:pablodiegoo@gmail.com?subject=Investment%20Advisory%20Inquiry"
+            href="mailto:{{ advisory_email }}?subject=Investment%20Advisory%20Inquiry"
             class="cta-email-btn"
             data-cta-track="advisory"
             data-cta-location="investimentos_contact"
@@ -306,8 +310,8 @@ nav: false
           </a>
         </div>
 
-        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
-          Direct office phone: +55 (21) 97938-1580 · Handled personally by the advisor
+        <div class="text-xs font-mono text-slate-700 dark:text-slate-300">
+          Direct office phone: {{ advisory_phone }} · Handled personally by the advisor
         </div>
       </div>
     </div>
@@ -332,7 +336,7 @@ nav: false
             href="{{ site.data.profile.advisory.xp_account_pf_url }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md text-sm font-semibold bg-[#1E3A8A] hover:bg-[#1E40AF] dark:bg-blue-500 dark:hover:bg-blue-400 text-white dark:text-slate-950 transition-colors no-underline shadow-sm"
+            class="cta-advisory-primary-btn"
             data-cta-track="advisory"
             data-cta-location="investimentos_xp_onboarding"
             data-handoff-target="xp_pf"
@@ -357,7 +361,7 @@ nav: false
           </a>
         </div>
 
-        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div class="text-xs font-mono text-slate-600 dark:text-slate-300">
           Official XP Investimentos onboarding linked directly to advisor {{ site.data.profile.advisory.advisor_code }}
         </div>
       </div>
@@ -388,7 +392,7 @@ nav: false
   <p class="mb-2">
     <strong>Market Risk Disclosure:</strong> Capital market and securities investments inherently involve market, liquidity, and issuer credit risks, and may result in volatility and partial or complete loss of invested principal. Past performance is no guarantee of future results. Final investment decisions remain the sole responsibility of the client following verification of product suitability.
   </p>
-  <div class="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400">
+  <div class="mt-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
     Canonical entity registered in Schema.org graph: <a href="https://pablodiegoo.github.io/#financial-service" class="text-blue-700 dark:text-blue-400 underline">FinancialService (#financial-service)</a>
   </div>
 </footer>

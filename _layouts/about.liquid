@@ -117,7 +117,7 @@ layout: default
           {% if consulting_li_url == '' %}
             {% assign consulting_li_url = 'https://www.linkedin.com/in/' | append: consulting_li_user | append: '/' %}
           {% endif %}
-          {% assign consulting_email = site.data.profile.contacts.email_primary | default: site.email %}
+          {% assign consulting_email = site.data.profile.contacts.email_primary | default: site.email | default: 'pablodiegoo@gmail.com' %}
           <div>
             <div class="conversion-track-eyebrow">
               {% if site.active_lang == 'pt-br' %}Ciência de Dados · Pesquisa Operacional · Analytics Engineering{% else %}Data Science · Operations Research · Analytics Engineering{% endif %}
