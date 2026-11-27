@@ -31,12 +31,12 @@ pagination:
   <div class="tag-category-list mb-6">
     <div class="flex flex-wrap items-center gap-1.5 pt-1">
       {% for tag in site.display_tags %}
-        <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}" class="tech-pill text-decoration-none">
+        <a href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}" class="tech-pill text-decoration-none">
           <i class="fa-solid fa-hashtag text-[9px] opacity-70"></i> {{ tag }}
         </a>
       {% endfor %}
       {% for category in site.display_categories %}
-        <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}" class="tech-pill text-decoration-none">
+        <a href="{{ category | slugify | prepend: '/blog/category/' | append: '/' | relative_url }}" class="tech-pill text-decoration-none">
           <i class="fa-solid fa-tag text-[9px] opacity-70"></i> {{ category }}
         </a>
       {% endfor %}
@@ -73,7 +73,7 @@ pagination:
 
                     <p class="post-meta">
                       {{ read_time }} min read &nbsp; &middot; &nbsp;
-                      <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
+                      <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
                         <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
                     </p>
                   </div>
@@ -136,13 +136,13 @@ pagination:
         {% endif %}
       </p>
       <p class="post-tags">
-        <a href="{{ year | prepend: '/blog/' | prepend: site.baseurl}}">
+        <a href="{{ year | prepend: '/blog/' | append: '/' | relative_url }}">
           <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
 
           {% if tags != "" %}
           &nbsp; &middot; &nbsp;
             {% for tag in post.tags %}
-            <a href="{{ tag | slugify | prepend: '/blog/tag/' | prepend: site.baseurl}}">
+            <a href="{{ tag | slugify | prepend: '/blog/tag/' | append: '/' | relative_url }}">
               <i class="fa-solid fa-hashtag fa-sm"></i> {{ tag }}</a>
               {% unless forloop.last %}
                 &nbsp;
@@ -153,7 +153,7 @@ pagination:
           {% if categories != "" %}
           &nbsp; &middot; &nbsp;
             {% for category in post.categories %}
-            <a href="{{ category | slugify | prepend: '/blog/category/' | prepend: site.baseurl}}">
+            <a href="{{ category | slugify | prepend: '/blog/category/' | append: '/' | relative_url }}">
               <i class="fa-solid fa-tag fa-sm"></i> {{ category }}</a>
               {% unless forloop.last %}
                 &nbsp;
