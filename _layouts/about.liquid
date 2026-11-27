@@ -98,6 +98,149 @@ layout: default
       {{ content }}
     </div>
 
+    <!-- Conversion Tracks Section (Consulting & Investment Advisory) -->
+    <section class="conversion-tracks space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800 mb-8" aria-label="{% if site.active_lang == 'pt-br' %}Trilhas de atuação e contato{% else %}Service tracks and contact{% endif %}">
+      <h2 class="font-serif text-2xl font-bold text-slate-950 dark:text-white flex items-center justify-between">
+        <span>
+          {% if site.active_lang == 'pt-br' %}Frentes de Atuação{% else %}Service Tracks{% endif %}
+        </span>
+        <span class="font-mono text-xs text-slate-600 dark:text-slate-400 uppercase font-normal">
+          {% if site.active_lang == 'pt-br' %}Atendimento Direto{% else %}Direct Channels{% endif %}
+        </span>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="conversion-track-card">
+          {% assign consulting_wa = site.whatsapp_number | default: '5521979381580' %}
+          {% assign consulting_li_user = site.data.socials.linkedin_username | default: site.linkedin_username | default: 'pablodiegoo' %}
+          {% assign consulting_li_url = site.data.profile.identifiers.linkedin_url | default: '' %}
+          {% if consulting_li_url == '' %}
+            {% assign consulting_li_url = 'https://www.linkedin.com/in/' | append: consulting_li_user | append: '/' %}
+          {% endif %}
+          {% assign consulting_email = site.data.profile.contacts.email_primary | default: site.email %}
+          <div>
+            <div class="conversion-track-eyebrow">
+              {% if site.active_lang == 'pt-br' %}Ciência de Dados · Pesquisa Operacional · Analytics Engineering{% else %}Data Science · Operations Research · Analytics Engineering{% endif %}
+            </div>
+            <h3 class="conversion-track-title">
+              {% if site.active_lang == 'pt-br' %}Consultoria Técnica{% else %}Technical Consulting{% endif %}
+            </h3>
+            <p class="conversion-track-desc">
+              {% if site.active_lang == 'pt-br' %}
+                Desenho de modelos estatísticos, algoritmos de otimização e pipelines de dados para problemas operacionais e financeiros. A entrega vai da formulação matemática ao código em Python, R ou SQL, com foco em previsibilidade e ganho operacional.
+              {% else %}
+                Quantitative modeling, mathematical optimization, and data pipelines applied to operational and financial problems. Each engagement moves from statistical design to reproducible delivery in Python, R, or SQL, built for predictability and measurable scale.
+              {% endif %}
+            </p>
+          </div>
+          <div class="conversion-track-actions">
+            {% if site.active_lang == 'pt-br' %}
+              {% assign wa_consulting_msg = 'Olá, Pablo. Gostaria de conversar sobre consultoria técnica em Ciência de Dados e Pesquisa Operacional.' | uri_escape %}
+              {% assign mail_consulting_subj = 'Consultoria Técnica - Contato' | uri_escape %}
+            {% else %}
+              {% assign wa_consulting_msg = 'Hi Pablo, I would like to discuss technical consulting in Data Science and Operations Research.' | uri_escape %}
+              {% assign mail_consulting_subj = 'Technical Consulting - Inquiry' | uri_escape %}
+            {% endif %}
+            <a
+              href="https://wa.me/{{ consulting_wa }}?text={{ wa_consulting_msg }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-whatsapp-btn"
+              data-cta-track="consulting"
+              data-cta-location="home_consulting_track"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="{{ consulting_li_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-email-btn"
+              data-cta-track="consulting"
+              data-cta-location="home_consulting_track"
+            >
+              <i class="fa-brands fa-linkedin"></i>
+              <span>LinkedIn</span>
+            </a>
+            <a
+              href="mailto:{{ consulting_email }}?subject={{ mail_consulting_subj }}"
+              class="cta-email-btn"
+              data-cta-track="consulting"
+              data-cta-location="home_consulting_track"
+            >
+              <i class="fa-solid fa-envelope"></i>
+              <span>{% if site.active_lang == 'pt-br' %}E-mail{% else %}Email{% endif %}</span>
+            </a>
+            <a
+              href="{{ '/cv/' | relative_url }}"
+              class="cta-email-btn"
+              data-cta-track="consulting"
+              data-cta-location="home_consulting_track"
+            >
+              <i class="fa-regular fa-file-lines"></i>
+              <span>{% if site.active_lang == 'pt-br' %}Currículo{% else %}CV{% endif %}</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="conversion-track-card">
+          <div>
+            <div class="conversion-track-eyebrow">
+              {% if site.active_lang == 'pt-br' %}ANCORD · Resolução CVM 178 · Assessor {{ site.data.profile.advisory.advisor_code }}{% else %}ANCORD · CVM Resolution 178 · Advisor {{ site.data.profile.advisory.advisor_code }}{% endif %}
+            </div>
+            <h3 class="conversion-track-title">
+              {% if site.active_lang == 'pt-br' %}Assessoria de Investimentos{% else %}Wealth &amp; Investment Advisory{% endif %}
+            </h3>
+            <p class="conversion-track-desc">
+              {% if site.active_lang == 'pt-br' %}
+                Alocação de ativos e modelagem quantitativa de risco para pessoas físicas, famílias e empresas via Meta Investimentos (XP). Atendimento remoto em todo o Brasil e presencial na Região dos Lagos/RJ.
+              {% else %}
+                Asset allocation and quantitative risk modeling for individuals, families, and corporate treasuries through Meta Investimentos (XP). Remote coverage across Brazil with in-person meetings in Região dos Lagos/RJ.
+              {% endif %}
+            </p>
+          </div>
+          <div class="space-y-3">
+            <div class="conversion-track-actions">
+              <a
+                href="{{ '/investimentos/' | relative_url }}"
+                class="cta-advisory-primary-btn"
+                data-cta-track="advisory"
+                data-cta-location="home_advisory_track"
+              >
+                <span>{% if site.active_lang == 'pt-br' %}Acessar assessoria de investimentos &rarr;{% else %}View investment advisory &rarr;{% endif %}</span>
+              </a>
+            </div>
+            <div class="conversion-track-shortcuts">
+              <span>{% if site.active_lang == 'pt-br' %}Abertura direta XP ({{ site.data.profile.advisory.advisor_code }}):{% else %}Direct XP onboarding ({{ site.data.profile.advisory.advisor_code }}):{% endif %}</span>
+              <a
+                href="{{ site.data.profile.advisory.xp_account_pf_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-badge-pill"
+                data-cta-track="advisory"
+                data-cta-location="home_advisory_track"
+                data-handoff-target="xp_pf"
+              >
+                {% if site.active_lang == 'pt-br' %}Conta XP PF ↗{% else %}XP Personal ↗{% endif %}
+              </a>
+              <a
+                href="{{ site.data.profile.advisory.xp_account_pj_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero-badge-pill"
+                data-cta-track="advisory"
+                data-cta-location="home_advisory_track"
+                data-handoff-target="xp_pj"
+              >
+                {% if site.active_lang == 'pt-br' %}Conta XP PJ ↗{% else %}XP Corporate ↗{% endif %}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Trajectory & Affiliations Section -->
     {% if site.data.affiliations %}
       <section class="trajectory-section space-y-4 pt-6 border-t border-slate-200 dark:border-slate-800 mb-8">
@@ -147,7 +290,13 @@ layout: default
 
       <div class="featured-projects-grid">
         {% for project in featured_projects limit: 2 %}
-          <a href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}" class="featured-project-card">
+          <a
+            href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}"
+            class="featured-project-card"
+            data-cta-location="home_featured_projects"
+            data-project-id="{{ project.slug | default: project.title | slugify }}"
+            data-project-title="{{ project.title | escape }}"
+          >
             {% if project.img %}
               <div class="project-thumbnail featured-project-thumb aspect-video">
                 {% if site.active_lang == 'pt-br' and project.title_pt %}
