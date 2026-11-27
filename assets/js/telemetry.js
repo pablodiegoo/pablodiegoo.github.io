@@ -1,19 +1,35 @@
 /**
  * telemetry.js — Lightweight client-side telemetry engine for GA4.
  *
- * Tracks high-intent professional and academic interactions:
+ * Tracks high-intent commercial, professional, and academic interactions
+ * strictly in production (`pablodiegoo.github.io`):
+ * - Autonomous XP onboarding handoffs (`advisory_handoff`)
+ * - Segmented direct contact (`contact_whatsapp`, `contact_linkedin`, `contact_email`)
+ * - Featured project card engagement (`view_featured_project`)
  * - Curriculum Vitae PDF downloads (`download_cv`)
  * - Site language switches (`switch_language`)
  * - Publication abstract view / BibTeX copy (`explore_publication`)
  * - Outbound credential / institutional verification clicks (`verify_credential`)
  *
- * Designed with zero external dependencies and safe guards for ad-blocked environments.
+ * Designed with zero external dependencies, strict URL domain parsing (CWE-20),
+ * and safe guards for ad-blocked environments.
  */
 
 (function () {
   "use strict";
 
+  const PRODUCTION_HOSTNAME = "pablodiegoo.github.io";
+
+  function isProductionHost() {
+    return (
+      typeof window !== "undefined" &&
+      Boolean(window.location) &&
+      window.location.hostname === PRODUCTION_HOSTNAME
+    );
+  }
+
   function sendEvent(eventName, params) {
+    if (!isProductionHost()) return;
     if (typeof window.gtag === "function") {
       try {
         window.gtag("event", eventName, params);
@@ -25,6 +41,128 @@
 
   function isAllowedDomain(hostname, domain) {
     return hostname === domain || hostname.endsWith("." + domain);
+  }
+
+  function resolveTrack(el) {
+    return (el && typeof el.getAttribute === "function" && el.getAttribute("data-cta-track")) || "general";
+  }
+
+  function inferLocation(el) {
+    if (el && typeof el.closest === "function") {
+      if (el.closest(".hero-badges")) return "hero_badges";
+      if (el.closest(".footer-social")) return "footer_social";
+    }
+    return "page_body";
+  }
+
+  function resolveLocation(el) {
+    return (
+      (el && typeof el.getAttribute === "function" && el.getAttribute("data-cta-location")) ||
+      inferLocation(el)
+    );
+  }
+
+  function resolveCredentialType(host, path) {
+    if (isAllowedDomain(host, "lattes.cnpq.br")) return "lattes";
+    if (isAllowedDomain(host, "orcid.org")) return "orcid";
+    if (isAllowedDomain(host, "ancord.org.br")) return "ancord";
+    if (isAllowedDomain(host, "cvm.gov.br")) return "cvm";
+    if (isAllowedDomain(host, "kaggle.com") && path.startsWith("/pablodiegoo")) return "kaggle";
+    if (isAllowedDomain(host, "github.com") && path.startsWith("/pablodiegoo")) return "github_profile";
+    return null;
+  }
+
+  function trackFeaturedProject(target) {
+    const projectCard = target.closest(".featured-project-card");
+    if (!projectCard) return;
+
+    const href = projectCard.getAttribute("href") || "";
+    const fallbackSlug = href.replace(/\/+$/, "").split("/").pop() || "unknown";
+    const projectId = projectCard.getAttribute("data-project-id") || fallbackSlug;
+    const rawTitle = (projectCard.textContent || "").trim();
+    const projectTitle =
+      projectCard.getAttribute("data-project-title") || (rawTitle ? rawTitle.slice(0, 120) : "unknown");
+
+    sendEvent("view_featured_project", {
+      project_id: projectId,
+      project_title: projectTitle,
+      cta_location: resolveLocation(projectCard),
+      link_url: href,
+    });
+  }
+
+  function trackExternalAndContactLinks(target) {
+    const anchor = target.closest("a[href]");
+    if (!anchor) return;
+
+    const href = anchor.getAttribute("href") || "";
+    if (href.trim().toLowerCase().startsWith("mailto:")) {
+      sendEvent("contact_email", {
+        track: resolveTrack(anchor),
+        cta_location: resolveLocation(anchor),
+      });
+      return;
+    }
+
+    if (!href.startsWith("http://") && !href.startsWith("https://")) return;
+
+    let parsedUrl;
+    try {
+      parsedUrl = new URL(href);
+    } catch (err) {
+      return;
+    }
+
+    const host = parsedUrl.hostname.toLowerCase();
+    const path = parsedUrl.pathname.toLowerCase();
+
+    if (isAllowedDomain(host, "cadastro.xpi.com.br")) {
+      sendEvent("advisory_handoff", {
+        handoff_target: "xp_pf",
+        cta_location: resolveLocation(anchor),
+        link_url: href,
+      });
+      return;
+    }
+
+    if (isAllowedDomain(host, "cadastro.xpempresas.com.br")) {
+      sendEvent("advisory_handoff", {
+        handoff_target: "xp_pj",
+        cta_location: resolveLocation(anchor),
+        link_url: href,
+      });
+      return;
+    }
+
+    if (
+      isAllowedDomain(host, "wa.me") ||
+      isAllowedDomain(host, "api.whatsapp.com") ||
+      isAllowedDomain(host, "web.whatsapp.com")
+    ) {
+      sendEvent("contact_whatsapp", {
+        track: resolveTrack(anchor),
+        cta_location: resolveLocation(anchor),
+        link_url: href,
+      });
+      return;
+    }
+
+    if (isAllowedDomain(host, "linkedin.com") && path.startsWith("/in/pablodiegoo")) {
+      sendEvent("contact_linkedin", {
+        track: resolveTrack(anchor),
+        cta_location: resolveLocation(anchor),
+        link_url: href,
+      });
+      return;
+    }
+
+    const credentialType = resolveCredentialType(host, path);
+    if (credentialType) {
+      sendEvent("verify_credential", {
+        credential_type: credentialType,
+        link_url: href,
+      });
+    }
   }
 
   function initTelemetry() {
@@ -93,37 +231,60 @@
         });
       }
 
-      // 4. Credential & External Authority Links
-      const externalLink = target.closest("a[href^='http://'], a[href^='https://']");
-      if (externalLink) {
-        const href = externalLink.getAttribute("href") || "";
-        let credentialType = null;
+      // 4. Featured Project Cards
+      trackFeaturedProject(target);
 
-        try {
-          const parsedUrl = new URL(href);
-          const host = parsedUrl.hostname.toLowerCase();
-          const path = parsedUrl.pathname.toLowerCase();
+      // 5. Commercial Handoffs, Direct Contact & Credential Verification
+      trackExternalAndContactLinks(target);
+    });
+  }
 
-          if (isAllowedDomain(host, "lattes.cnpq.br")) credentialType = "lattes";
-          else if (isAllowedDomain(host, "orcid.org")) credentialType = "orcid";
-          else if (isAllowedDomain(host, "ancord.org.br")) credentialType = "ancord";
-          else if (isAllowedDomain(host, "cvm.gov.br")) credentialType = "cvm";
-          else if (isAllowedDomain(host, "kaggle.com") && path.startsWith("/pablodiegoo"))
-            credentialType = "kaggle";
-          else if (isAllowedDomain(host, "github.com") && path.startsWith("/pablodiegoo"))
-            credentialType = "github_profile";
-        } catch (err) {
-          // Ignore malformed URLs
-        }
+  function cleanUtmParams() {
+    if (
+      typeof window === "undefined" ||
+      !window.location ||
+      !window.history ||
+      typeof window.history.replaceState !== "function"
+    ) {
+      return;
+    }
 
-        if (credentialType) {
-          sendEvent("verify_credential", {
-            credential_type: credentialType,
-            link_url: href,
-          });
-        }
+    const search = window.location.search || "";
+    if (!search) return;
+
+    const params = new URLSearchParams(search);
+    const keysToDelete = [];
+    params.forEach(function (_, key) {
+      if (key.toLowerCase().startsWith("utm_")) {
+        keysToDelete.push(key);
       }
     });
+
+    if (keysToDelete.length === 0) return;
+
+    keysToDelete.forEach(function (key) {
+      params.delete(key);
+    });
+
+    const remainingSearch = params.toString();
+    const pathname = window.location.pathname || "/";
+    const hash = window.location.hash || "";
+    const cleanedUrl =
+      pathname + (remainingSearch ? "?" + remainingSearch : "") + hash;
+
+    try {
+      window.history.replaceState(null, "", cleanedUrl);
+    } catch (err) {
+      // Fail silently if history API is restricted
+    }
+  }
+
+  function scheduleUtmCleanup() {
+    setTimeout(cleanUtmParams, 0);
+  }
+
+  if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+    window.addEventListener("load", scheduleUtmCleanup);
   }
 
   if (document.readyState === "loading") {
