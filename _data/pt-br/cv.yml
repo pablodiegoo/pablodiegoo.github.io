@@ -93,7 +93,7 @@
 - title: Experiência Profissional
   type: time_table
   contents:
-  - title: Assessor de Investimentos & Sócio
+  - title: Assessor de Investimentos
     institution: Meta Investimentos Agente Autônomo de Investimentos Ltda
     year: Jun 2020 - Presente
     description: &id001
@@ -158,7 +158,7 @@
     - Meta Graph API
     - Econometria
     - Automação de Coleta
-  - title: Gestor de Backoffice & Assessor de Investimentos (Sócio)
+  - title: Gestor de Backoffice & Assessor de Investimentos
     institution: Meta & Actio Agente Autônomo de Investimentos
     year: Ago 2017 - Mai 2020
     description: &id003
@@ -181,7 +181,7 @@
     - Engle-Granger
     - Backoffice
     - VBA
-  - title: Sócio & Diretor Comercial
+  - title: Diretor Comercial
     institution: Espaço Champs Elyseés
     year: Jan 2014 - Nov 2018
     description: &id004
@@ -207,7 +207,7 @@
     - Gestão Operacional
     - Negociação
     - Planejamento Orçamentário
-  - title: Consultor de Marketing Digital & Webmaster
+  - title: Consultor de Marketing Digital
     institution: BX House
     year: Nov 2002 - Jan 2014
     description: &id005

@@ -92,7 +92,7 @@
 - title: Experience
   type: time_table
   contents:
-  - title: Investment Advisor & Partner
+  - title: Investment Advisor
     institution: Meta Investimentos Agente Autônomo de Investimentos Ltda
     year: Jun 2020 - Present
     description: &id001
@@ -156,7 +156,7 @@
     - Meta Graph API
     - Econometria
     - Automação de Coleta
-  - title: Backoffice Manager & Investment Advisor (Partner)
+  - title: Backoffice Manager & Investment Advisor
     institution: Meta & Actio Agente Autônomo de Investimentos
     year: Aug 2017 - May 2020
     description: &id003
@@ -179,7 +179,7 @@
     - Engle-Granger
     - Backoffice
     - VBA
-  - title: Co-Founder & Commercial Director
+  - title: Commercial Director
     institution: Espaço Champs Elyseés
     year: Jan 2014 - Nov 2018
     description: &id004
@@ -204,7 +204,7 @@
     - Gestão Operacional
     - Negociação
     - Planejamento Orçamentário
-  - title: Digital Marketing Consultant & Webmaster
+  - title: Digital Marketing Consultant
     institution: BX House
     year: Nov 2002 - Jan 2014
     description: &id005
