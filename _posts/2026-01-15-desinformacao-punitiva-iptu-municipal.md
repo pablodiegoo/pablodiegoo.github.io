@@ -16,6 +16,7 @@ redirect_from:
 mermaid:
   enabled: true
   zoomable: true
+math: true
 ---
 
 > [!NOTE]

@@ -16,6 +16,10 @@
   window.API_BASE_URL = {{ site.api_base_url | jsonify }};
 </script>
 {% endif %}
+<!-- Explicit opt-in MathJax gating (ADR-0010) -->
+<script>
+  window.__AL_MATH_ENABLED__ = {{ page.math | default: false | jsonify }};
+</script>
 <style>
   :root {
     --max-content-width: {{ site.max_width | default: '930px' }};

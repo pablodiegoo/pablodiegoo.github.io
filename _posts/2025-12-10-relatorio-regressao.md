@@ -12,6 +12,7 @@ toc:
 redirect_from:
   - /projects/gov_disapproval/
   - /projects/relatorio-regressao/
+math: true
 ---
 
 > [!NOTE]
