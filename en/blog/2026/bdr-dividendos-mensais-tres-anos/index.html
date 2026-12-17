@@ -1,0 +1,788 @@
+<!DOCTYPE html> <html lang="pt-br"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="azRuytvevaVtZgXUVC2BdEMSXS86exNPhd5sTJhdmD8"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Dividendos todo mês com 3 BDRs: o que aconteceu nos últimos três anos | Pablo Diego Pereira </title> <meta name="author" content="Pablo Diego Pereira"> <meta name="description" content="Reprodução empírica de dezembro de 2023 a dezembro de 2026 da estratégia semanal com MCDC34, COLG34 e MDLZ34, comparada a CDI, IVVB11, DIVO11 e ITUB4 em retorno, impostos, volatilidade, drawdown e Sharpe."> <meta name="keywords" content="pablo diego, data science, quant finance, analytics, economics, portfolio"> <meta property="og:site_name" content="Pablo Diego Pereira"> <meta property="og:type" content="article"> <meta property="og:title" content="Pablo Diego Pereira | Dividendos todo mês com 3 BDRs: o que aconteceu nos últimos três anos"> <meta property="og:url" content="https://pablodiegoo.github.io/blog/2026/bdr-dividendos-mensais-tres-anos/"> <meta property="og:description" content="Reprodução empírica de dezembro de 2023 a dezembro de 2026 da estratégia semanal com MCDC34, COLG34 e MDLZ34, comparada a CDI, IVVB11, DIVO11 e ITUB4 em retorno, impostos, volatilidade, drawdown e Sharpe."> <meta property="og:image" content="https://pablodiegoo.github.io/assets/img/prof_pic.jpg"> <meta property="og:locale" content="pt-br"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Dividendos todo mês com 3 BDRs: o que aconteceu nos últimos três anos"> <meta name="twitter:description" content="Reprodução empírica de dezembro de 2023 a dezembro de 2026 da estratégia semanal com MCDC34, COLG34 e MDLZ34, comparada a CDI, IVVB11, DIVO11 e ITUB4 em retorno, impostos, volatilidade, drawdown e Sharpe."> <meta name="twitter:image" content="https://pablodiegoo.github.io/assets/img/prof_pic.jpg"> <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://pablodiegoo.github.io/#person",
+      "name": "Pablo Diego de Albuquerque Pereira",
+      "alternateName": "Pablo Diego Pereira",
+      "jobTitle": "Economist and Wealth \u0026 Investment Advisor",
+      "description": "Economist (UFRJ) and Wealth \u0026 Investment Advisor accredited by ANCORD/CVM under CVM Resolution 178, with research in Combinatorial Optimization and Operations Research (UFF/MESC) and an MBA in Data Science \u0026 Analytics (USP/ESALQ).",
+      "url": "https://pablodiegoo.github.io/en/",
+      "sameAs": ["http://lattes.cnpq.br/2639308457750524","https://orcid.org/0009-0000-7422-980X","https://www.linkedin.com/in/pablodiegoo/","https://github.com/pablodiegoo","https://www.kaggle.com/pablodiegoo"],
+      "hasOccupation": [
+        
+          {
+            "@type": "Occupation",
+            
+              "name": "Wealth \u0026 Investment Advisor",
+              "description": "Securities distribution, asset allocation advisory, and wealth management governed by CVM Resolution 178."
+            
+            , "occupationalCategory": "13-2052.00"
+          },
+        
+          {
+            "@type": "Occupation",
+            
+              "name": "Economist",
+              "description": "Macroeconomic analysis, causal inference, empirical econometrics, and quantitative finance."
+            
+            , "occupationalCategory": "19-3011.00"
+          },
+        
+          {
+            "@type": "Occupation",
+            
+              "name": "Data Scientist \u0026 Operations Research Specialist",
+              "description": "Mathematical modeling, combinatorial optimization, qual-quant market research, and machine learning applied to complex systems, public opinion, and capital markets."
+            
+            , "occupationalCategory": "15-2051.00"
+          },
+        
+          {
+            "@type": "Occupation",
+            
+              "name": "Market Research \u0026 Intelligence Analyst",
+              "description": "Qualitative and quantitative market research (focus groups, in-depth interviews, and surveys), electoral studies, and data collection operations automation."
+            
+            , "occupationalCategory": "13-1161.00"
+          }
+        
+      ],
+      "hasCredential": [
+        
+          {
+            "@type": "EducationalOccupationalCredential",
+            
+              "name": "Technical Qualification Certification - Investment Advisor",
+            
+            "credentialCategory": "regulatory_license"
+            , "credentialId": "2018-02-06-ANCORD"
+            
+            
+              , "recognizedBy": {
+                "@type": "Organization",
+                "name": "ANCORD"
+                , "alternateName": "Associação Nacional das Corretoras e Distribuidoras de Títulos e Valores Mobiliários, Câmbio e Mercadorias"
+                
+                , "url": "https://www.ancord.org.br/"
+              }
+            
+            
+              , "validIn": {
+                "@type": "AdministrativeArea",
+                "name": "Brasil"
+                , "sameAs": "https://www.wikidata.org/wiki/Q155"
+              }
+            
+          },
+        
+          {
+            "@type": "EducationalOccupationalCredential",
+            
+              "name": "Professional Master's in Production Engineering and Computational Systems (in progress)",
+            
+            "credentialCategory": "degree"
+            
+            , "educationalLevel": "stricto_sensu"
+            
+              , "recognizedBy": {
+                "@type": "CollegeOrUniversity",
+                "name": "Universidade Federal Fluminense"
+                , "alternateName": "UFF"
+                , "sameAs": "https://www.wikidata.org/wiki/Q280247"
+                , "url": "https://www.uff.br/"
+              }
+            
+            
+          },
+        
+          {
+            "@type": "EducationalOccupationalCredential",
+            
+              "name": "MBA in Data Science and Analytics",
+            
+            "credentialCategory": "degree"
+            
+            , "educationalLevel": "lato_sensu"
+            
+              , "recognizedBy": {
+                "@type": "CollegeOrUniversity",
+                "name": "Universidade de São Paulo"
+                , "alternateName": "USP/ESALQ"
+                , "sameAs": "https://www.wikidata.org/wiki/Q835960"
+                , "url": "https://www.usp.br/"
+              }
+            
+            
+          },
+        
+          {
+            "@type": "EducationalOccupationalCredential",
+            
+              "name": "Bachelor of Science in Economics",
+            
+            "credentialCategory": "degree"
+            
+            , "educationalLevel": "bachelor"
+            
+              , "recognizedBy": {
+                "@type": "CollegeOrUniversity",
+                "name": "Universidade Federal do Rio de Janeiro"
+                , "alternateName": "UFRJ"
+                , "sameAs": "https://www.wikidata.org/wiki/Q586904"
+                , "url": "https://ufrj.br/"
+              }
+            
+            
+          }
+        
+      ],
+      "knowsAbout": [
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q8134",
+              
+                "name": "Economics"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q160039",
+              
+                "name": "Econometrics"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q39680",
+              
+                "name": "Macroeconomics"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q39072",
+              
+                "name": "Microeconomics"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q5054566",
+              
+                "name": "Causal inference"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q208697",
+              
+                "name": "Financial market"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q750458",
+              
+                "name": "Capital market"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q462748",
+              
+                "name": "Asset allocation"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q14947471",
+              
+                "name": "Wealth management"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q335632",
+              
+                "name": "Mathematical finance"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q2859660",
+              
+                "name": "Statistical arbitrage"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q189447",
+              
+                "name": "Risk management"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q194292",
+              
+                "name": "Operations research"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q1333872",
+              
+                "name": "Combinatorial optimization"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q2374463",
+              
+                "name": "Data science"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q2539",
+              
+                "name": "Machine learning"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q1340793",
+              
+                "name": "Market research"
+              
+            }
+          ,
+        
+          
+            {
+              "@type": "DefinedTerm",
+              "@id": "https://www.wikidata.org/wiki/Q49957",
+              
+                "name": "Opinion poll"
+              
+            }
+          
+        
+      ]
+    },
+    {
+      "@type": "FinancialService",
+      "@id": "https://pablodiegoo.github.io/#financial-service",
+      "name": "Pablo Diego Pereira - Wealth \u0026 Investment Advisory",
+      "alternateName": "Pablo Diego Pereira - Assessoria de Investimentos",
+      "provider": {
+        "@id": "https://pablodiegoo.github.io/#person"
+      },
+      "serviceType": "Investment Advisory \u0026 Asset Allocation",
+      "description": "Specialized investment advisory, asset allocation, and wealth management governed by CVM Resolution 178, providing institutional reach across Brazil and regional focus in Região dos Lagos/RJ.",
+      "url": "https://pablodiegoo.github.io/en/",
+      "areaServed": [
+        
+          {
+            "@type": "Country",
+            
+              "name": "Brazil",
+              "alternateName": "Brasil"
+            
+            , "sameAs": "https://www.wikidata.org/wiki/Q155"
+            
+            
+          },
+        
+          {
+            "@type": "AdministrativeArea",
+            
+              "name": "Lagos Microregion",
+              "alternateName": "Região dos Lagos"
+            
+            , "sameAs": "https://www.wikidata.org/wiki/Q2719751"
+            
+            
+          },
+        
+          {
+            "@type": "City",
+            
+              "name": "Araruama"
+              
+            
+            , "sameAs": "https://www.wikidata.org/wiki/Q1761549"
+            , "addressRegion": "RJ"
+            , "addressCountry": "BR"
+          },
+        
+          {
+            "@type": "City",
+            
+              "name": "Rio das Ostras"
+              
+            
+            , "sameAs": "https://www.wikidata.org/wiki/Q1787668"
+            , "addressRegion": "RJ"
+            , "addressCountry": "BR"
+          }
+        
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pablodiegoo.github.io/#website",
+      "name": "Pablo Diego Pereira | Economist and Wealth \u0026 Investment Advisor",
+      "alternateName": "Pablo Diego Pereira | Economista e Assessor de Investimentos",
+      "url": "https://pablodiegoo.github.io/en/",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://pablodiegoo.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://pablodiegoo.github.io/#person"
+      },
+      "description": "Professional and academic portfolio of Pablo Diego Pereira: Economist (UFRJ), Wealth \u0026 Investment Advisor (ANCORD), Data Science Specialist (USP), and M.Sc. Student in Production Engineering and Computational Systems (UFF/MESC)."
+    }
+  ]
+}
+</script> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <script>
+  window.API_BASE_URL = "https://api.invistameta.com.br";
+</script> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%E2%9A%9B%EF%B8%8F&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://pablodiegoo.github.io/en/blog/2026/bdr-dividendos-mensais-tres-anos/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <script defer src="/assets/js/telemetry.js?v=91296992ca1f35d81c8d7e0358b81544"></script> <link rel="stylesheet" href="/assets/css/tufte-charts.css?v=61e4431e0083d967f4e846397d83977b"> <script defer src="/assets/js/tufte-charts.js?v=b2f15b8ca14cce5d69313fced8e692af"></script> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-serif" href="/en/"> <span class="font-weight-bold">Pablo Diego</span> Pereira </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/en/"> About </a> </li> <li class="nav-item "> <a class="nav-link" href="/en/cv/"> Resume </a> </li> <li class="nav-item dropdown active"> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false"> More <span class="sr-only">(current)</span> </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/en/investimentos/"> Investments </a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/en/projects/"> Projects </a> <a class="dropdown-item active" href="/en/blog/"> Studies </a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/en/publications/"> Publications </a> <a class="dropdown-item " href="/en/news/"> News </a> <a class="dropdown-item " href="/en/repositories/"> Repositories </a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="nav-item flex items-center"> <a class="nav-link font-mono font-semibold text-xs tracking-widest px-2 py-1 border border-slate-300 dark:border-slate-700 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 transition" href="/blog/2026/bdr-dividendos-mensais-tres-anos/" title="Mudar para Português"> PT </a> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Dividendos todo mês com 3 BDRs: o que aconteceu nos últimos três anos</h1> <p class="post-meta"> Created on December 17, 2026 by Pablo Diego Pereira </p> <p class="post-tags"> <a href="/en/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/en/blog/tag/bdrs"> <i class="fa-solid fa-hashtag fa-sm"></i> bdrs</a>   <a href="/en/blog/tag/dividendos"> <i class="fa-solid fa-hashtag fa-sm"></i> dividendos</a>   <a href="/en/blog/tag/backtest"> <i class="fa-solid fa-hashtag fa-sm"></i> backtest</a>   <a href="/en/blog/tag/gestao-de-risco"> <i class="fa-solid fa-hashtag fa-sm"></i> gestao-de-risco</a>   <a href="/en/blog/tag/mercado-financeiro"> <i class="fa-solid fa-hashtag fa-sm"></i> mercado-financeiro</a>   <a href="/en/blog/tag/renda-variavel"> <i class="fa-solid fa-hashtag fa-sm"></i> renda-variavel</a>   <a href="/en/blog/tag/python"> <i class="fa-solid fa-hashtag fa-sm"></i> python</a>   <a href="/en/blog/tag/analise-de-dados"> <i class="fa-solid fa-hashtag fa-sm"></i> analise-de-dados</a>   ·   <a href="/en/blog/category/estudos"> <i class="fa-solid fa-tag fa-sm"></i> estudos</a>   <a href="/en/blog/category/mercados"> <i class="fa-solid fa-tag fa-sm"></i> mercados</a> </p> </header> <article class="post-content"> <div id="table-of-contents"> <ul id="toc" class="section-nav"> <li class="toc-entry toc-h3"><a href="#como-funciona-a-mec%C3%A2nica-das-tr%C3%AAs-semanas">Como funciona a mecânica das três semanas?</a></li> <li class="toc-entry toc-h3"><a href="#o-que-aconteceu-com-r-1500-por-m%C3%AAs-nos-%C3%BAltimos-tr%C3%AAs-anos">O que aconteceu com R$ 1.500 por mês nos últimos três anos</a></li> <li class="toc-entry toc-h3"><a href="#mas-e-o-risco-valora%C3%A7%C3%A3o-por-volatilidade-drawdown-e-sharpe">Mas e o risco? Valoração por volatilidade, drawdown e Sharpe</a></li> <li class="toc-entry toc-h3"><a href="#pingou-mesmo-todo-m%C3%AAs-e-quanto-caiu-na-conta">Pingou mesmo todo mês? E quanto caiu na conta?</a></li> <li class="toc-entry toc-h3"><a href="#quem-puxou-o-resultado-as-empresas-o-d%C3%B3lar-ou-o-imposto">Quem puxou o resultado: as empresas, o dólar ou o imposto?</a></li> <li class="toc-entry toc-h3"><a href="#a-trava-pr%C3%A1tica-da-b3-lotes-inteiros-e-o-troco">A trava prática da B3: lotes inteiros e o troco</a></li> <li class="toc-entry toc-h3"><a href="#vale-a-pena-usar-a-estrat%C3%A9gia">Vale a pena usar a estratégia?</a></li> </ul> </div> <hr> <div id="markdown-content"> <p>Circula bastante em vídeos curtos de finanças uma receita pronta para receber dividendos nos doze meses do ano usando apenas três empresas listadas na B3 via BDRs: McDonald’s (<code class="language-plaintext highlighter-rouge">MCDC34</code>), Colgate-Palmolive (<code class="language-plaintext highlighter-rouge">COLG34</code>) e Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ34</code>). A promessa básica está certa no calendário, já que cada uma paga em quatro meses diferentes e as três juntas cobrem o ano inteiro sem buracos. Porém, quando colocamos os preços reais, a mordida do imposto americano, a volatilidade diária e o custo de oportunidade na ponta do lápis entre dezembro de 2023 e dezembro de 2026, a carteira entregou menos retorno com mais oscilação do que alternativas bem mais simples.</p> <p>Num aporte regular de R$ 1.500 por mês durante três anos (R$ 54.000 tirados do bolso), a combinação dos três BDRs terminou em R$ 60.609,75 com reinvestimento automático dos proventos, ou R$ 59.845,05 já descontando 15% de Imposto de Renda sobre o ganho de capital numa venda final. Nas mesmas datas de compra, 100% do CDI líquido entregou R$ 64.418,54, o <code class="language-plaintext highlighter-rouge">IVVB11</code> (S&amp;P 500 em reais) chegou a R$ 65.103,27 líquidos e até o <code class="language-plaintext highlighter-rouge">DIVO11</code> (ETF brasileiro de dividendos) ficou um pouco à frente, com R$ 60.484,96 após imposto. Para ter um contraponto brasileiro de pagador mensal com uma única ação, o Itaú Unibanco (<code class="language-plaintext highlighter-rouge">ITUB4</code>) terminou em R$ 65.923,43 brutos (R$ 64.994,82 após 15% de IR numa venda única), apesar de ter oscilado bastante ao longo do caminho.</p> <hr> <h3 id="como-funciona-a-mecânica-das-três-semanas">Como funciona a mecânica das três semanas?</h3> <p>A regra do vídeo divide o mês em três aportes iguais: na primeira semana entra McDonald’s (<code class="language-plaintext highlighter-rouge">MCDC34</code>), que distribui em março, junho, setembro e dezembro; na segunda semana entra Colgate (<code class="language-plaintext highlighter-rouge">COLG34</code>), com pagamentos em fevereiro, maio, agosto e novembro; e na terceira semana entra Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ34</code>), fechando janeiro, abril, julho e outubro.</p> <pre><code class="language-mermaid">flowchart LR
+    S1["Semana 1 · 1º pregão ≥ dia 1&lt;br/&gt;McDonald's (MCDC34)"] --&gt; P1["Paga em Mar · Jun · Set · Dez"]
+    S2["Semana 2 · 1º pregão ≥ dia 8&lt;br/&gt;Colgate (COLG34)"] --&gt; P2["Paga em Fev · Mai · Ago · Nov"]
+    S3["Semana 3 · 1º pregão ≥ dia 15&lt;br/&gt;Mondelez (MDLZ34)"] --&gt; P3["Paga em Jan · Abr · Jul · Out"]
+    P1 --&gt; C["Cobertura: 12/12 meses do ano"]
+    P2 --&gt; C
+    P3 --&gt; C
+</code></pre> <p>O desenho original usa R$ 100 por empresa (R$ 300 no total), valor escolhido muito mais pelo apelo redondo de rede social do que pela realidade operacional da bolsa brasileira. Diferente das ações brasileiras no mercado fracionário, BDRs são negociados com lote mínimo de uma unidade. E é aí que surge o primeiro tropeço prático da conta original: até julho de 2026, antes de passar por um desdobramento de 3 para 1, um único BDR da <code class="language-plaintext highlighter-rouge">MDLZ34</code> custava entre R$ 139,00 e R$ 211,88 na B3.</p> <figure class="tufte-figure" id="chart-precos-b3"> <div class="tufte-header"> <div class="tufte-title">Preços nominais reais dos três BDRs na B3 (dez/2023 – dez/2026)</div> <div class="tufte-subtitle">Valores de tela sem ajuste retrospectivo do desdobramento 3:1 da MDLZ34 em julho de 2026</div> </div> <div class="tufte-chart-mount" data-tufte-src="/assets/data/posts/bdr-dividendos-mensais-tres-anos/precos-nominais-b3.json" role="img" aria-label="Preços nominais reais dos três BDRs na B3 (dez/2023 – dez/2026)"></div> <figcaption class="tufte-caption"> <span>Com R$ 100 por semana, a compra de MDLZ34 travou durante quase todo o período pré-split. Com R$ 500 por semana, todas as compras rodam sem gargalo.</span> <span class="tufte-source">Fonte: B3 / Yahoo Finance</span> </figcaption> </figure> <p>Para testar o mérito financeiro da estratégia sem que o estudo ficasse preso em troco acumulado na corretora, adaptei o exercício principal para um aporte constante de R$ 500 por semana (R$ 1.500 por mês), mantido por 36 meses entre dezembro de 2023 e novembro de 2026, com marcação a mercado no fechamento de 16 de dezembro de 2026. Esse valor passa com folga acima do preço máximo nominal dos três BDRs e também compra pelo menos uma cota inteira do <code class="language-plaintext highlighter-rouge">DIVO11</code>, do <code class="language-plaintext highlighter-rouge">IVVB11</code> e dezenas de ações do <code class="language-plaintext highlighter-rouge">ITUB4</code> em todas as semanas do período.</p> <hr> <h3 id="o-que-aconteceu-com-r-1500-por-mês-nos-últimos-três-anos">O que aconteceu com R$ 1.500 por mês nos últimos três anos</h3> <p>Na simulação principal, o investidor coloca R$ 500 no primeiro pregão a partir do dia 1 (<code class="language-plaintext highlighter-rouge">MCDC34</code>), R$ 500 a partir do dia 8 (<code class="language-plaintext highlighter-rouge">COLG34</code>) e R$ 500 a partir do dia 15 (<code class="language-plaintext highlighter-rouge">MDLZ34</code>) todos os meses, somando 108 ordens e R$ 54.000 aplicados. Os benchmarks, incluindo o <code class="language-plaintext highlighter-rouge">ITUB4</code>, receberam exatamente esses mesmos 108 fluxos de R$ 500 nas mesmas datas, para não haver distorção de calendário.</p> <figure class="tufte-figure" id="chart-evolucao"> <div class="tufte-header"> <div class="tufte-title">Evolução do patrimônio com aportes mensais de R$ 1.500 (dez/2023 – dez/2026)</div> <div class="tufte-subtitle">Carteira teórica fracionada dos 3 BDRs com reinvestimento vs. CDI líquido, IVVB11, DIVO11 e ITUB4 (aportado: R$ 54.000)</div> </div> <div class="tufte-chart-mount" data-tufte-src="/assets/data/posts/bdr-dividendos-mensais-tres-anos/evolucao-patrimonio.json" role="img" aria-label="Evolução do patrimônio com aportes mensais de R$ 1.500 (dez/2023 – dez/2026)"></div> <figcaption class="tufte-caption"> <span>Valores brutos de mercado na data final, exceto o CDI que já aparece líquido de IR regressivo por lote.</span> <span class="tufte-source">Fonte: B3 / Yahoo Finance / Banco Central (SGS 12)</span> </figcaption> </figure> <p>Quando colocamos tudo na mesma régua fiscal, a diferença entre ter fluxo mensal e ter retorno líquido aparece logo. No Brasil, BDRs e ETFs de renda variável pagam 15% de Imposto de Renda sobre o ganho de capital na venda, sem aquela isenção mensal de R$ 20 mil que vale para ações brasileiras. No caso do <code class="language-plaintext highlighter-rouge">ITUB4</code>, a tabela aplica 15% na liquidação final por ser uma venda única acima de R$ 20 mil, mas na prática o investidor poderia fracionar as vendas abaixo de R$ 20 mil por mês e zerar esse IR de saída, vantagem que nenhum BDR oferece. Nos ativos com reinvestimento, os proventos líquidos reaplicados somam ao custo médio de aquisição para evitar dupla tributação na saída.</p> <table> <thead> <tr> <th style="text-align: left">Estratégia (R$ 1.500/mês · R$ 54.000 aportados)</th> <th style="text-align: right">Patrimônio bruto</th> <th style="text-align: right">Retorno bruto</th> <th style="text-align: right">TIR a.a. (bruta)</th> <th style="text-align: right">Patrimônio pós-IR</th> <th style="text-align: right">Retorno pós-IR</th> <th style="text-align: right">TIR a.a. (pós-IR)</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">3 BDRs (com reinvestimento)</td> <td style="text-align: right">R$ 60.609,75</td> <td style="text-align: right">+12,24%</td> <td style="text-align: right">7,53%</td> <td style="text-align: right">R$ 59.845,05</td> <td style="text-align: right">+10,82%</td> <td style="text-align: right">6,69%</td> </tr> <tr> <td style="text-align: left">3 BDRs (sem reinvestimento)</td> <td style="text-align: right">R$ 60.451,93</td> <td style="text-align: right">+11,95%</td> <td style="text-align: right">7,36%</td> <td style="text-align: right">R$ 59.707,31</td> <td style="text-align: right">+10,57%</td> <td style="text-align: right">6,54%</td> </tr> <tr> <td style="text-align: left">DIVO11 (IDIV Brasil)</td> <td style="text-align: right">R$ 61.629,36</td> <td style="text-align: right">+14,13%</td> <td style="text-align: right">8,64%</td> <td style="text-align: right">R$ 60.484,96</td> <td style="text-align: right">+12,01%</td> <td style="text-align: right">7,40%</td> </tr> <tr> <td style="text-align: left">CDI (100% da taxa BCB)</td> <td style="text-align: right">R$ 66.450,27</td> <td style="text-align: right">+23,06%</td> <td style="text-align: right">13,74%</td> <td style="text-align: right">R$ 64.418,54</td> <td style="text-align: right">+19,29%</td> <td style="text-align: right">11,63%</td> </tr> <tr> <td style="text-align: left">ITUB4 (com reinvestimento)</td> <td style="text-align: right">R$ 65.923,43</td> <td style="text-align: right">+22,08%</td> <td style="text-align: right">13,20%</td> <td style="text-align: right">R$ 64.994,82</td> <td style="text-align: right">+20,36%</td> <td style="text-align: right">12,23%</td> </tr> <tr> <td style="text-align: left">IVVB11 (S&amp;P 500 em R$)</td> <td style="text-align: right">R$ 67.062,67</td> <td style="text-align: right">+24,19%</td> <td style="text-align: right">14,37%</td> <td style="text-align: right">R$ 65.103,27</td> <td style="text-align: right">+20,56%</td> <td style="text-align: right">12,34%</td> </tr> </tbody> </table> <p>Olhando para os números acima, o CDI líquido bateu a carteira dos três BDRs em quase R$ 4.600 ao fim de três anos. Quem queria exposição aos Estados Unidos via bolsa brasileira conseguiu R$ 5.258 a mais no <code class="language-plaintext highlighter-rouge">IVVB11</code> líquido sem acompanhar calendário de proventos, e quem queria apenas ver dividendo pingando todo mês na B3 teria recebido muito mais com uma única ação líquida como o <code class="language-plaintext highlighter-rouge">ITUB4</code> (que entregou R$ 5.732,70 em proventos líquidos nos três anos, contra R$ 1.511,76 do trio de BDRs).</p> <p>E se a pessoa tivesse feito apenas um aporte único em dezembro de 2023, sem colocar mais dinheiro depois? A tabela abaixo mostra o recorte para R$ 1.500 investidos de uma vez só (R$ 500 em cada semana inicial).</p> <table> <thead> <tr> <th style="text-align: left">Estratégia (aporte único de R$ 1.500 em dez/2023)</th> <th style="text-align: right">Patrimônio bruto</th> <th style="text-align: right">Retorno bruto</th> <th style="text-align: right">Patrimônio pós-IR</th> <th style="text-align: right">Retorno pós-IR</th> <th style="text-align: right">TIR a.a. (pós-IR)</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">3 BDRs (com reinvestimento)</td> <td style="text-align: right">R$ 1.927,06</td> <td style="text-align: right">+28,47%</td> <td style="text-align: right">R$ 1.876,59</td> <td style="text-align: right">+25,11%</td> <td style="text-align: right">7,69%</td> </tr> <tr> <td style="text-align: left">3 BDRs (sem reinvestimento)</td> <td style="text-align: right">R$ 1.917,78</td> <td style="text-align: right">+27,85%</td> <td style="text-align: right">R$ 1.868,39</td> <td style="text-align: right">+24,56%</td> <td style="text-align: right">7,53%</td> </tr> <tr> <td style="text-align: left">DIVO11 (IDIV Brasil)</td> <td style="text-align: right">R$ 2.029,11</td> <td style="text-align: right">+35,27%</td> <td style="text-align: right">R$ 1.949,74</td> <td style="text-align: right">+29,98%</td> <td style="text-align: right">9,06%</td> </tr> <tr> <td style="text-align: left">CDI (IR de 15% após 720 dias)</td> <td style="text-align: right">R$ 2.170,75</td> <td style="text-align: right">+44,72%</td> <td style="text-align: right">R$ 2.070,14</td> <td style="text-align: right">+38,01%</td> <td style="text-align: right">11,24%</td> </tr> <tr> <td style="text-align: left">ITUB4 (com reinvestimento)</td> <td style="text-align: right">R$ 2.429,98</td> <td style="text-align: right">+62,00%</td> <td style="text-align: right">R$ 2.346,50</td> <td style="text-align: right">+56,43%</td> <td style="text-align: right">16,09%</td> </tr> <tr> <td style="text-align: left">IVVB11 (S&amp;P 500 em R$)</td> <td style="text-align: right">R$ 2.689,62</td> <td style="text-align: right">+79,31%</td> <td style="text-align: right">R$ 2.511,18</td> <td style="text-align: right">+67,41%</td> <td style="text-align: right">18,57%</td> </tr> </tbody> </table> <hr> <h3 id="mas-e-o-risco-valoração-por-volatilidade-drawdown-e-sharpe">Mas e o risco? Valoração por volatilidade, drawdown e Sharpe</h3> <p>Comparar apenas quanto terminou na conta esconde metade da história, principalmente quando colocamos na mesma mesa três multinacionais defensivas, um único banco brasileiro e um índice amplo de 500 empresas. Como aportes mensais constantes mascaram o sobe e desce real dos ativos se medidos direto sobre o saldo da conta, o padrão técnico é calcular todas as métricas de risco sobre a série diária <em>time-weighted</em> (isto é, o comportamento puro de R$ 1 investido no dia 1 de dezembro de 2023 até 16 de dezembro de 2026, ao longo de 759 pregões na B3, anualizado em 252 dias úteis).</p> <figure class="tufte-figure" id="chart-risco-retorno"> <div class="tufte-header"> <div class="tufte-title">Risco versus retorno anualizado (dez/2023 – dez/2026, base 252 pregões)</div> <div class="tufte-subtitle">Volatilidade anualizada contra retorno composto time-weighted; linha tracejada indica o CDI bruto no período (13,07% a.a.)</div> </div> <div class="tufte-chart-mount" data-tufte-src="/assets/data/posts/bdr-dividendos-mensais-tres-anos/risco-retorno.json" role="img" aria-label="Risco versus retorno anualizado (dez/2023 – dez/2026, base 252 pregões)"></div> <figcaption class="tufte-caption"> <span>Passe o cursor sobre cada ponto para ver Sharpe, Sortino e Máximo Drawdown.</span> <span class="tufte-source">Fonte: B3 / Yahoo Finance / Banco Central (SGS 12)</span> </figcaption> </figure> <p>O gráfico de dispersão já entrega uma surpresa incômoda para a tese original. Na teoria intuitiva, comprar McDonald’s, Colgate e Mondelez em dólar deveria gerar uma carteira mais calma do que comprar o S&amp;P 500 inteiro ou um ETF brasileiro. Na prática, o trio de BDRs teve <strong>20,60% ao ano de volatilidade</strong> para um retorno anualizado de apenas <strong>9,08% ao ano</strong>, enquanto o <code class="language-plaintext highlighter-rouge">IVVB11</code> entregou <strong>22,12% ao ano</strong> com <strong>16,07% de volatilidade</strong>. Três ações isoladas carregam risco específico demais para competir em eficiência com um índice diversificado de quinhentas empresas, ainda mais quando você soma a oscilação do dólar em cima.</p> <table> <thead> <tr> <th style="text-align: left">Ativo / Carteira (base diária <em>time-weighted</em>)</th> <th style="text-align: right">Retorno a.a. (TWR)</th> <th style="text-align: right">Volatilidade a.a.</th> <th style="text-align: right">Máx. Drawdown</th> <th style="text-align: right">Vale do drawdown</th> <th style="text-align: right">Sharpe (vs. CDI)</th> <th style="text-align: right">Sortino (vs. CDI)</th> <th style="text-align: right">Calmar</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">CDI bruto (SGS 12)</td> <td style="text-align: right">13,07%</td> <td style="text-align: right">0,10%</td> <td style="text-align: right">0,00%</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> </tr> <tr> <td style="text-align: left">CDI líquido (15% IR)</td> <td style="text-align: right">11,00%</td> <td style="text-align: right">0,08%</td> <td style="text-align: right">0,00%</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> <td style="text-align: right">—</td> </tr> <tr> <td style="text-align: left">3 BDRs (equipeso mensal)</td> <td style="text-align: right">9,08%</td> <td style="text-align: right">20,60%</td> <td style="text-align: right">-27,03%</td> <td style="text-align: right">05/10/2026</td> <td style="text-align: right">-0,07</td> <td style="text-align: right">-0,10</td> <td style="text-align: right">0,34</td> </tr> <tr> <td style="text-align: left">DIVO11 (IDIV Brasil)</td> <td style="text-align: right">10,90%</td> <td style="text-align: right">17,43%</td> <td style="text-align: right">-21,30%</td> <td style="text-align: right">15/12/2026</td> <td style="text-align: right">-0,02</td> <td style="text-align: right">-0,03</td> <td style="text-align: right">0,51</td> </tr> <tr> <td style="text-align: left">ITUB4 (proventos líq. 15%)</td> <td style="text-align: right">18,32%</td> <td style="text-align: right">24,14%</td> <td style="text-align: right">-25,42%</td> <td style="text-align: right">15/12/2026</td> <td style="text-align: right">+0,31</td> <td style="text-align: right">+0,44</td> <td style="text-align: right">0,72</td> </tr> <tr> <td style="text-align: left">IVVB11 (S&amp;P 500 em R$)</td> <td style="text-align: right">22,12%</td> <td style="text-align: right">16,07%</td> <td style="text-align: right">-20,47%</td> <td style="text-align: right">04/04/2025</td> <td style="text-align: right">+0,56</td> <td style="text-align: right">+0,84</td> <td style="text-align: right">1,08</td> </tr> </tbody> </table> <p>O índice de Sharpe negativo dos 3 BDRs (-0,07, e Sortino de -0,10 olhando apenas para os dias ruins) resume o custo de oportunidade: o investidor aceitou mais de 20% de volatilidade anual e uma queda máxima de 27% para ganhar menos do que o CDI de 13,07% ao ano no período. No lado brasileiro, o <code class="language-plaintext highlighter-rouge">ITUB4</code> cumpriu o papel esperado de uma única ação bancária doméstica, exibindo a maior volatilidade da tabela (24,14% ao ano) e uma queda abrupta de mais de 25% no fim de 2026 depois de bater R$ 50,47. Ainda assim, remunerou bem melhor quem aguentou o tranco (Sharpe de +0,31 e Calmar de 0,72).</p> <figure class="tufte-figure" id="chart-drawdown"> <div class="tufte-header"> <div class="tufte-title">Curva de drawdown histórico (dez/2023 – dez/2026)</div> <div class="tufte-subtitle">Queda percentual acumulada desde o último pico de patrimônio (0% equivale ao CDI, sem perda nominal)</div> </div> <div class="tufte-chart-mount" data-tufte-src="/assets/data/posts/bdr-dividendos-mensais-tres-anos/drawdown-historico.json" role="img" aria-label="Curva de drawdown histórico (dez/2023 – dez/2026)"></div> <figcaption class="tufte-caption"> <span>Os 3 BDRs amargaram o drawdown mais fundo da amostra (-27,03% em outubro de 2026), superando inclusive o pico de queda do ITUB4 (-25,42%).</span> <span class="tufte-source">Fonte: B3 / Yahoo Finance</span> </figcaption> </figure> <p>Há um único ponto positivo que os números de risco revelam a favor do trio de BDRs, e ele aparece nas correlações diárias. Frente ao <code class="language-plaintext highlighter-rouge">IVVB11</code>, a correlação da carteira foi moderada (+0,28, com beta de 0,36). Já frente aos ativos brasileiros, a correlação foi negativa: <strong>-0,27 tanto contra o <code class="language-plaintext highlighter-rouge">DIVO11</code> quanto contra o <code class="language-plaintext highlighter-rouge">ITUB4</code></strong>. Ou seja, os três BDRs não funcionaram bem como motor principal de retorno nem como substituto da renda fixa, porém se comportam como peça defensiva de diversificação quando combinados a uma carteira muito carregada em bolsa brasileira.</p> <hr> <h3 id="pingou-mesmo-todo-mês-e-quanto-caiu-na-conta">Pingou mesmo todo mês? E quanto caiu na conta?</h3> <p>Sim, pingou nos 36 meses seguidos, de janeiro de 2024 a dezembro de 2026, sem nenhuma falha de calendário. Esse é o apelo psicológico da estratégia: transformar pagamentos trimestrais espaçados em um gotejamento mensal constante cria disciplina para quem precisa ver o caixa mexendo para continuar aportando. Só que calendário de pagamento não multiplica retorno. É como pegar uma mesma barra de chocolate dividida em três pedaços e quebrar em doze filetes menores: você come um pedaço todo mês, mas a quantidade total de chocolate não mudou por causa da faca.</p> <figure class="tufte-figure" id="chart-dividendos"> <div class="tufte-header"> <div class="tufte-title">Dividendos líquidos recebidos mês a mês com aportes de R$ 1.500/mês (2024 – 2026)</div> <div class="tufte-subtitle">Carteira com reinvestimento, já descontados 30% de IR nos EUA e taxa do banco depositário</div> </div> <div class="tufte-chart-mount" data-tufte-src="/assets/data/posts/bdr-dividendos-mensais-tres-anos/dividendos-mensais.json" role="img" aria-label="Dividendos líquidos recebidos mês a mês com aportes de R$ 1.500/mês (2024 – 2026)"></div> <figcaption class="tufte-caption"> <span>Total acumulado nos 36 meses: R$ 1.511,76 (R$ 176,87 em 2024; R$ 501,30 em 2025; R$ 833,58 em 2026). Para comparação, o ITUB4 pagou R$ 5.732,70 líquidos no mesmo fluxo.</span> <span class="tufte-source">Fonte: B3 / Yahoo Finance (auditado contra dividendos EUA)</span> </figcaption> </figure> <p>Nos três anos somados, a carteira de R$ 54.000 em BDRs gerou R$ 1.511,76 em dividendos líquidos (ou R$ 1.487,81 na simulação sem reinvestimento). Em 2024, com o patrimônio ainda pequeno no início da montagem, pingaram R$ 176,87 no ano inteiro (média de R$ 14,74 por mês). Em 2025, subiu para R$ 501,30 (média de R$ 41,78 por mês). Em 2026, já no terceiro ano de aportes pesados, o fluxo fechou em R$ 833,58, dando uma média de R$ 69,47 por mês. Enquanto isso, quem usou a desculpa de “querer pingar todo mês” comprando apenas <code class="language-plaintext highlighter-rouge">ITUB4</code> recebeu proventos em todos os 37 meses da janela (entre JCP mensal e dividendos complementares), somando R$ 5.732,70 líquidos mesmo aplicando um desconto conservador de 15% de IR sobre todo o histórico da empresa no Yahoo Finance.</p> <table> <thead> <tr> <th style="text-align: left">Mês de caixa (2026)</th> <th style="text-align: left">BDR pagador</th> <th style="text-align: right">Dividendo líquido (R$ 1.500/mês)</th> <th style="text-align: right">Aporte único literal (R$ 300 em dez/2023)</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Janeiro/2026</td> <td style="text-align: left">Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ34</code>)</td> <td style="text-align: right">R$ 67,50</td> <td style="text-align: right">R$ 0,54</td> </tr> <tr> <td style="text-align: left">Fevereiro/2026</td> <td style="text-align: left">Colgate (<code class="language-plaintext highlighter-rouge">COLG34</code>)</td> <td style="text-align: right">R$ 49,52</td> <td style="text-align: right">R$ 0,47</td> </tr> <tr> <td style="text-align: left">Março/2026</td> <td style="text-align: left">McDonald’s (<code class="language-plaintext highlighter-rouge">MCDC34</code>)</td> <td style="text-align: right">R$ 58,42</td> <td style="text-align: right">R$ 0,49</td> </tr> <tr> <td style="text-align: left">Abril/2026</td> <td style="text-align: left">Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ34</code>)</td> <td style="text-align: right">R$ 71,52</td> <td style="text-align: right">R$ 0,50</td> </tr> <tr> <td style="text-align: left">Maio/2026</td> <td style="text-align: left">Colgate (<code class="language-plaintext highlighter-rouge">COLG34</code>)</td> <td style="text-align: right">R$ 54,80</td> <td style="text-align: right">R$ 0,47</td> </tr> <tr> <td style="text-align: left">Junho/2026</td> <td style="text-align: left">McDonald’s (<code class="language-plaintext highlighter-rouge">MCDC34</code>)</td> <td style="text-align: right">R$ 63,30</td> <td style="text-align: right">R$ 0,47</td> </tr> <tr> <td style="text-align: left">Julho/2026</td> <td style="text-align: left">Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ34</code>)</td> <td style="text-align: right">R$ 81,97</td> <td style="text-align: right">R$ 0,51</td> </tr> <tr> <td style="text-align: left">Agosto/2026</td> <td style="text-align: left">Colgate (<code class="language-plaintext highlighter-rouge">COLG34</code>)</td> <td style="text-align: right">R$ 62,84</td> <td style="text-align: right">R$ 0,48</td> </tr> <tr> <td style="text-align: left">Setembro/2026</td> <td style="text-align: left">McDonald’s (<code class="language-plaintext highlighter-rouge">MCDC34</code>)</td> <td style="text-align: right">R$ 72,01</td> <td style="text-align: right">R$ 0,48</td> </tr> <tr> <td style="text-align: left">Outubro/2026</td> <td style="text-align: left">Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ34</code>)</td> <td style="text-align: right">R$ 94,18</td> <td style="text-align: right">R$ 0,53</td> </tr> <tr> <td style="text-align: left">Novembro/2026</td> <td style="text-align: left">Colgate (<code class="language-plaintext highlighter-rouge">COLG34</code>)</td> <td style="text-align: right">R$ 74,54</td> <td style="text-align: right">R$ 0,52</td> </tr> <tr> <td style="text-align: left">Dezembro/2026</td> <td style="text-align: left">McDonald’s (<code class="language-plaintext highlighter-rouge">MCDC34</code>)</td> <td style="text-align: right">R$ 82,99</td> <td style="text-align: right">R$ 0,50</td> </tr> </tbody> </table> <p>A última coluna da tabela mostra o choque de escala para quem vê o vídeo pela primeira vez e acha que R$ 300 colocados uma vez geram alguma renda visível. Na versão fracionada teórica de R$ 300 investidos em dezembro de 2023, o total de dividendos líquidos ao longo de três anos inteiros foi de R$ 18,12, cerca de R$ 0,50 por mês.</p> <p>Vale duas notas metodológicas rápidas sobre a coleta desses dividendos para quem quiser auditar o backtest. Primeiro, ao cruzar os 36 eventos dos BDRs no Yahoo Finance contra o dividendo oficial pago pelas ações nos EUA (convertido pelo câmbio do dia e pelas paridades 20:1 de <code class="language-plaintext highlighter-rouge">MCDC34</code>, 7:1 de <code class="language-plaintext highlighter-rouge">COLG34</code> e 6:1 pós-split de <code class="language-plaintext highlighter-rouge">MDLZ34</code>), <code class="language-plaintext highlighter-rouge">MCDC34</code> e <code class="language-plaintext highlighter-rouge">MDLZ34</code> aparecem já líquidos (fator médio observado de 0,6976 do bruto), enquanto todos os 12 proventos da <code class="language-plaintext highlighter-rouge">COLG34</code> vêm reportados brutos (~100% do equivalente em dólar). Para não inflar artificialmente a Colgate em quase 50%, o script aplica sobre ela o desconto real padrão de BDRs americanos: 30% de IR retido nos EUA mais 5% de taxa do banco depositário (fator líquido de 0,665). Segundo, no <code class="language-plaintext highlighter-rouge">ITUB4</code>, como o Yahoo Finance mistura JCP e dividendos extraordinários isentos sem etiqueta fiscal, apliquei um corte conservador de 15% de IR sobre todos os 49 eventos para não favorecer o banco artificialmente frente aos BDRs.</p> <hr> <h3 id="quem-puxou-o-resultado-as-empresas-o-dólar-ou-o-imposto">Quem puxou o resultado: as empresas, o dólar ou o imposto?</h3> <p>Quando analisamos BDRs, o retorno em reais soma duas engrenagens separadas: o desempenho da empresa lá fora e a variação do dólar frente ao real. Entre dezembro de 2023 e dezembro de 2026, o dólar subiu de R$ 4,9231 para R$ 5,7594 (+16,99%). Essa alta cambial foi o que segurou a rentabilidade positiva da carteira em reais.</p> <figure class="tufte-figure" id="chart-decomposicao"> <div class="tufte-header"> <div class="tufte-title">Decomposição do retorno individual: ação nos EUA vs. BDR na B3 (dez/2023 – dez/2026)</div> <div class="tufte-subtitle">Retorno total em dólar (bruto) comparado ao retorno total do BDR em reais (com dividendos líquidos) e à alta do dólar</div> </div> <div class="tufte-chart-mount" data-tufte-src="/assets/data/posts/bdr-dividendos-mensais-tres-anos/decomposicao-cambio.json" role="img" aria-label="Decomposição do retorno individual: ação nos EUA vs. BDR na B3 (dez/2023 – dez/2026)"></div> <figcaption class="tufte-caption"> <span>Mondelez caiu 3,44% em dólar no período, mas fechou com +11,09% em reais exclusivamente por conta da valorização cambial.</span> <span class="tufte-source">Fonte: NYSE / Nasdaq / B3 / Yahoo Finance</span> </figcaption> </figure> <p>Na tabela individual, vê-se que o grupo não andou junto. A Colgate carregou o trio com folga, enquanto o McDonald’s patinou em dólar e a Mondelez fechou no vermelho na bolsa americana.</p> <table> <thead> <tr> <th style="text-align: left">Empresa / Ativo</th> <th style="text-align: right">Preço EUA (dez/23 → dez/26)</th> <th style="text-align: right">Retorno preço (USD)</th> <th style="text-align: right">Retorno total c/ div. (USD)</th> <th style="text-align: right">Preço BDR ajust. (BRL)</th> <th style="text-align: right">Retorno preço (BRL)</th> <th style="text-align: right">Retorno total c/ div. líq. (BRL)</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">McDonald’s (<code class="language-plaintext highlighter-rouge">MCD</code> / <code class="language-plaintext highlighter-rouge">MCDC34</code>)</td> <td style="text-align: right">US$ 285,96 → US$ 279,00</td> <td style="text-align: right">-2,43%</td> <td style="text-align: right">+5,07%</td> <td style="text-align: right">R$ 69,77 → R$ 81,23</td> <td style="text-align: right">+16,43%</td> <td style="text-align: right">+22,21%</td> </tr> <tr> <td style="text-align: left">Colgate (<code class="language-plaintext highlighter-rouge">CL</code> / <code class="language-plaintext highlighter-rouge">COLG34</code>)</td> <td style="text-align: right">US$ 77,17 → US$ 94,25</td> <td style="text-align: right">+22,13%</td> <td style="text-align: right">+30,10%</td> <td style="text-align: right">R$ 54,30 → R$ 78,45</td> <td style="text-align: right">+44,48%</td> <td style="text-align: right">+50,26%</td> </tr> <tr> <td style="text-align: left">Mondelez (<code class="language-plaintext highlighter-rouge">MDLZ</code> / <code class="language-plaintext highlighter-rouge">MDLZ34</code>)</td> <td style="text-align: right">US$ 70,70 → US$ 62,59</td> <td style="text-align: right">-11,47%</td> <td style="text-align: right">-3,44%</td> <td style="text-align: right">R$ 58,20 → R$ 61,09</td> <td style="text-align: right">+4,97%</td> <td style="text-align: right">+11,09%</td> </tr> </tbody> </table> <p>Além do desempenho morno de consumo básico frente ao S&amp;P 500 nesse recorte, o veículo BDR cobra um pedágio silencioso sobre quem busca renda. Os dividendos já saem dos Estados Unidos com 30% retidos na fonte (que não voltam nem compensam no IR brasileiro como ocorreria em ações locais isentas) e ainda deixam mais uma fatia na conversão cambial do banco depositário. Em empresas cujo retorno vem mais de distribuição de caixa do que de crescimento acelerado, perder perto de um terço do dividendo todo mês pesa na conta composta de longo prazo.</p> <hr> <h3 id="a-trava-prática-da-b3-lotes-inteiros-e-o-troco">A trava prática da B3: lotes inteiros e o troco</h3> <p>Na simulação principal, usar frações teóricas serviu para medir a carteira sem viés de arredondamento. Mas como funciona na tela real do home broker, onde só se compra número inteiro de BDRs e o troco não investido vai sendo carregado para o mês seguinte?</p> <p>Com R$ 500 por semana, a trava de lote inteiro praticamente desaparece. Em todos os 36 meses, o aporte comprou múltiplos inteiros de <code class="language-plaintext highlighter-rouge">MCDC34</code>, <code class="language-plaintext highlighter-rouge">COLG34</code> e <code class="language-plaintext highlighter-rouge">MDLZ34</code> sem falhar um único mês. Ao final de dezembro de 2026, a carteira real em lotes inteiros acumulou 239 cotas de <code class="language-plaintext highlighter-rouge">MCDC34</code>, 270 de <code class="language-plaintext highlighter-rouge">COLG34</code> e 326 de <code class="language-plaintext highlighter-rouge">MDLZ34</code> (já multiplicadas pelo split 3:1), somando R$ 60.510,81 em ativos mais R$ 82,87 de troco residual — total de R$ 60.593,68 (+12,21%, ou TIR de 7,51% ao ano), virtualmente idêntico aos R$ 60.609,75 do cálculo fracionado.</p> <p>Já com os R$ 100 por semana sugeridos no vídeo, o atrito é real. Como o BDR da Mondelez custava R$ 174,60 na data inicial de 15 de dezembro de 2023 e chegou a R$ 211,88 antes do desdobramento de julho de 2026, quem colocava R$ 100 na terceira semana ficava sem conseguir comprar nada naquele mês, acumulando dinheiro parado até o mês seguinte juntar R$ 200. Nos 36 meses simulados com R$ 100/semana, a <code class="language-plaintext highlighter-rouge">MDLZ34</code> falhou a compra mensal em 13 de 36 meses. E se o sujeito seguiu o vídeo literalmente uma única vez (R$ 100 em cada empresa em dezembro de 2023), comprou 1 <code class="language-plaintext highlighter-rouge">MCDC34</code> (R$ 69,77), 1 <code class="language-plaintext highlighter-rouge">COLG34</code> (R$ 54,30) e zero <code class="language-plaintext highlighter-rouge">MDLZ34</code>, deixando R$ 175,93 parados de troco imediato na corretora (valor que terminou os três anos em R$ 183,11 somando os R$ 7,18 de dividendos acumulados).</p> <hr> <h3 id="vale-a-pena-usar-a-estratégia">Vale a pena usar a estratégia?</h3> <p>Depende do que você espera dela. Se a ideia for usar um mecanismo simples para criar o hábito de investir toda semana em três marcas conhecidas e ver uma notificação de dividendo caindo todo mês, o desenho funciona no calendário e cumpre o papel comportamental. O problema aparece quando olhamos para retorno ajustado ao risco: concentrar a carteira em três BDRs americanos de consumo defensivo não protegeu o investidor da volatilidade (20,60% ao ano, acima dos 16,07% do <code class="language-plaintext highlighter-rouge">IVVB11</code>), produziu o maior drawdown da amostra (-27,03%) e fechou com Sharpe negativo (-0,07) frente ao CDI. Mesmo para quem faz questão de renda mensal em conta, uma única ação local como <code class="language-plaintext highlighter-rouge">ITUB4</code> cobriu os 37 meses pagando quase quatro vezes mais proventos e com eficiência risco-retorno superior (Sharpe de +0,31), enquanto o <code class="language-plaintext highlighter-rouge">IVVB11</code> entregou mais que o dobro do retorno anualizado com risco menor. Como peça isolada para proteger uma carteira brasileira via dólar (correlação negativa de -0,27 com <code class="language-plaintext highlighter-rouge">DIVO11</code> e <code class="language-plaintext highlighter-rouge">ITUB4</code>), o trio até faz sentido; como estratégia principal de renda passiva ou acúmulo de patrimônio, os dados dos últimos três anos não sustentam a promessa.</p> <p>Os dados de mercado, a auditoria dos eventos de proventos e o código completo em Python para reproduzir este estudo estão versionados em <code class="language-plaintext highlighter-rouge">scripts/studies/bdr_dividendos_mensais_backtest.py</code> no repositório do projeto.</p> </div> </article> <br> <hr> <br> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <ul class="list-disc pl-7 my-3 space-y-2 marker:text-[var(--global-theme-color)]"> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2026/dataprofile-telemetria-portfolio/">Por que criei o DataProfile: limpando o peso dos notebooks e levando quatro escolas de visualização para o GitHub</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2026/drivers-gestao-municipal-tarifa-zero/">Drivers Setoriais de Avaliação Municipal, Tarifa Zero e Moeda Social</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2026/desinformacao-punitiva-iptu-municipal/">Economia Comportamental Fiscal e o Fenômeno da Desinformação Punitiva no IPTU</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2026/empetur-inventario-turistico/">Engenharia Geoespacial e Auditoria de Qualidade de Dados Turísticos (EMPETUR)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2025/sebrae-os18-diagnostico-marketplace/">Diagnóstico Operacional e Estratégico de Vendas em Marketplaces Digitais (OS 18)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2025/sebrae-os15-especializacao-segmentada/">Consultoria de Especialização Segmentada de MPEs (OS 15)</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2025/relatorio-regressao/">Modelagem Econométrica de Desaprovação Governamental</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2025/saquarema-pesquisa-saude/">Pesquisa Qualitativa de Percepção dos Serviços de Saúde Pública</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2017/criptomoedas-bitcoin-moeda/">Criptomoedas: Mas Seria o Bitcoin Efetivamente uma Moeda?</a> </li> <li class="leading-relaxed"> <a class="underline decoration-1 hover:text-[var(--global-hover-color)]" href="/en/blog/2017/criptomoedas-expansao-mercado/">Criptomoedas: A Expansão de um Mercado</a> </li> </ul> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 Pablo Diego Pereira. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/mermaid@10.7.0/dist/mermaid.min.js" integrity="sha256-TtLOdUA8mstPoO6sGvHIGx2ceXrrX4KgIItO06XOn8A=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js" integrity="sha256-1rA678n2xEx7x4cTZ5x4wpUCj6kUMZEZ5cxLSVSFWxw=" crossorigin="anonymous"></script> <script defer src="/assets/al_charts/js/mermaid-setup.js" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP4HXB7FL5"></script> <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  gtag("js", new Date());
+  gtag("config", "G-WP4HXB7FL5");
+</script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-sobre",
+    title: "Sobre",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-currículo",
+          title: "Currículo",
+          description: "Trajetória acadêmica, experiência de mercado, pesquisa quantitativa e competências técnicas.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "dropdown-investimentos",
+              title: "Investimentos",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/investimentos/";
+              },
+            },{id: "dropdown-projetos",
+              title: "Projetos",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/projects/";
+              },
+            },{id: "dropdown-estudos",
+              title: "Estudos",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/blog/";
+              },
+            },{id: "dropdown-publicações",
+              title: "Publicações",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/publications/";
+              },
+            },{id: "dropdown-novidades",
+              title: "Novidades",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/news/";
+              },
+            },{id: "dropdown-repositórios",
+              title: "Repositórios",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/repositories/";
+              },
+            },{id: "post-dividendos-todo-mês-com-3-bdrs-o-que-aconteceu-nos-últimos-três-anos",
+        
+          title: "Dividendos todo mês com 3 BDRs: o que aconteceu nos últimos três anos...",
+        
+        description: "Reprodução empírica de dezembro de 2023 a dezembro de 2026 da estratégia semanal com MCDC34, COLG34 e MDLZ34, comparada a CDI, IVVB11, DIVO11 e ITUB4 em retorno, impostos, volatilidade, drawdown e Sharpe.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/bdr-dividendos-mensais-tres-anos/";
+          
+        },
+      },{id: "post-por-que-criei-o-dataprofile-limpando-o-peso-dos-notebooks-e-levando-quatro-escolas-de-visualização-para-o-github",
+        
+          title: "Por que criei o DataProfile: limpando o peso dos notebooks e levando quatro...",
+        
+        description: "Como um único arquivo .ipynb com gráficos em base64 distorce o seu portfólio de dados no GitHub e como o DataProfile resolve isso em Go com painéis inspirados em Tufte, Few, Cairo e Holmes.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/dataprofile-telemetria-portfolio/";
+          
+        },
+      },{id: "post-drivers-setoriais-de-avaliação-municipal-tarifa-zero-e-moeda-social",
+        
+          title: "Drivers Setoriais de Avaliação Municipal, Tarifa Zero e Moeda Social",
+        
+        description: "Modelagem preditiva via Random Forest Feature Importance e matrizes de correlação linear para mensurar o impacto marginal de políticas de Tarifa Zero, Moeda Social e secretarias municipais sobre a aprovação executiva.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/drivers-gestao-municipal-tarifa-zero/";
+          
+        },
+      },{id: "post-economia-comportamental-fiscal-e-o-fenômeno-da-desinformação-punitiva-no-iptu",
+        
+          title: "Economia Comportamental Fiscal e o Fenômeno da Desinformação Punitiva no IPTU",
+        
+        description: "Investigação empírica via regressão linear (OLS) e tabulação cruzada que demonstra como o desconhecimento da defasagem inflacionária histórica (17 anos) amplifica a rejeição punitiva e a polarização institucional em reajustes do IPTU.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/desinformacao-punitiva-iptu-municipal/";
+          
+        },
+      },{id: "post-engenharia-geoespacial-e-auditoria-de-qualidade-de-dados-turísticos-empetur",
+        
+          title: "Engenharia Geoespacial e Auditoria de Qualidade de Dados Turísticos (EMPETUR)",
+        
+        description: "Pipeline automatizado de engenharia de dados e auditoria geoespacial para validação e reconciliação do inventário turístico do estado de Pernambuco contra bases vetoriais oficiais do IBGE e Condepe-Fidem.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/empetur-inventario-turistico/";
+          
+        },
+      },{id: "post-diagnóstico-operacional-e-estratégico-de-vendas-em-marketplaces-digitais-os-18",
+        
+          title: "Diagnóstico Operacional e Estratégico de Vendas em Marketplaces Digitais (OS 18)",
+        
+        description: "Diagnóstico operacional e econométrico de fricções de vendas de pequenos varejistas em plataformas de e-commerce, com análise de comissões, logística fulfillment e dependência de tráfego pago.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/sebrae-os18-diagnostico-marketplace/";
+          
+        },
+      },{id: "post-consultoria-de-especialização-segmentada-de-mpes-os-15",
+        
+          title: "Consultoria de Especialização Segmentada de MPEs (OS 15)",
+        
+        description: "Investigação estratégica que avalia a eficácia e a percepção de valor entre modelos de atendimento genérico, ajustado e especializado para micro e pequenas empresas (MPEs).",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/sebrae-os15-especializacao-segmentada/";
+          
+        },
+      },{id: "post-modelagem-econométrica-de-desaprovação-governamental",
+        
+          title: "Modelagem Econométrica de Desaprovação Governamental",
+        
+        description: "Modelagem econométrica e regressão logística multivariada para mensurar os determinantes empíricos e odds ratios da desaprovação política a partir de microdados amostrais domiciliares.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/relatorio-regressao/";
+          
+        },
+      },{id: "post-pesquisa-qualitativa-de-percepção-dos-serviços-de-saúde-pública",
+        
+          title: "Pesquisa Qualitativa de Percepção dos Serviços de Saúde Pública",
+        
+        description: "Mapeamento qualitativo semiestruturado e mineração de texto sobre a percepção de atendimento, marcação de consultas e abastecimento farmacêutico na rede municipal de saúde.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2025/saquarema-pesquisa-saude/";
+          
+        },
+      },{id: "post-criptomoedas-mas-seria-o-bitcoin-efetivamente-uma-moeda",
+        
+          title: "Criptomoedas: Mas Seria o Bitcoin Efetivamente uma Moeda?",
+        
+        description: "Análise econômica das funções clássicas da moeda (reserva de valor, meio de troca e unidade de conta) e características físicas desejáveis aplicadas à arquitetura do Bitcoin.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2017/criptomoedas-bitcoin-moeda/";
+          
+        },
+      },{id: "post-criptomoedas-a-expansão-de-um-mercado",
+        
+          title: "Criptomoedas: A Expansão de um Mercado",
+        
+        description: "Análise da rápida expansão do mercado de moedas digitais, entrada maciça de capital em altcoins e os primeiros impactos de tensões geopolíticas e ataques globais na adoção do Bitcoin.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2017/criptomoedas-expansao-mercado/";
+          
+        },
+      },{id: "news-if-site-active-lang-quot-pt-br-quot-credenciado-como-agente-autônomo-de-investimento-aai-pela-ancord-cvm-após-aprovação-no-exame-de-qualificação-técnica-else-accredited-as-autonomous-investment-advisor-aai-by-ancord-cvm-after-passing-the-national-technical-qualification-exam-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Credenciado como Agente Autônomo de Investimento (AAI)...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-conclusão-da-trilha-specialist-advisory-170h-na-proseek-voltada-a-produtos-financeiros-alocação-de-portfólios-e-assessoria-de-investimentos-else-completed-the-specialist-advisory-track-170h-at-proseek-focused-on-financial-products-portfolio-allocation-and-investment-advisory-practice-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Conclusão da Trilha Specialist Advisory (170h) na...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-certificação-profissional-fbb100-para-correspondentes-bancários-e-atendimento-ao-consumidor-concedida-pela-febraban-federação-brasileira-de-bancos-else-awarded-the-fbb100-professional-certification-for-banking-correspondents-and-consumer-relations-by-febraban-federação-brasileira-de-bancos-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Certificação Profissional FBB100 para Correspondentes Bancários e...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-certificado-de-formação-operacional-pco-obtido-por-meio-do-programa-de-educação-continuada-pec-da-ancord-na-uxp-xp-inc-else-earned-the-operational-training-certificate-pco-through-the-ancord-continuing-education-program-pec-at-uxp-xp-inc-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Certificado de Formação Operacional (PCO) obtido por...',
+          description: "",
+          section: "News",},{id: "news-learning-php-amp-html-and-mysql",
+          title: 'Learning PHP, AMP HTML and MySQL',
+          description: "",
+          section: "News",handler: () => {
+              window.location.href = "/news/lab-l96-project/";
+            },},{id: "news-if-site-active-lang-quot-pt-br-quot-lançamento-deste-website-e-portfólio-acadêmico-e-profissional-else-launched-this-academic-and-professional-website-and-portfolio-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Lançamento deste website e portfólio acadêmico e...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-certificação-developer-em-data-visualization-300h-pelo-freecodecamp-com-foco-em-d3-js-apis-json-e-arquiteturas-visuais-interativas-else-earned-the-data-visualization-developer-certification-300h-from-freecodecamp-focused-on-d3-js-json-apis-and-interactive-visualization-architectures-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Certificação Developer em Data Visualization (300h) pelo...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-início-do-mba-em-data-science-e-analytics-na-usp-esalq-else-started-the-mba-in-data-science-and-analytics-at-usp-esalq-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Início do MBA em Data Science e...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-conclusão-da-formação-de-perito-judicial-60h-pela-academia-do-perito-com-habilitação-para-perícias-econômico-financeiras-e-cálculos-judiciais-else-completed-the-judicial-expert-training-60h-at-academia-do-perito-with-qualification-for-court-expert-appraisal-in-financial-calculations-and-economic-disputes-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Conclusão da Formação de Perito Judicial (60h)...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-certificado-profissional-google-data-analytics-240h-8-cursos-via-coursera-com-foco-em-limpeza-de-dados-sql-programação-em-r-e-tableau-else-earned-the-google-data-analytics-professional-certificate-240h-8-courses-via-coursera-focused-on-data-cleaning-sql-r-programming-and-tableau-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Certificado Profissional Google Data Analytics (240h, 8...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-certificação-developer-em-data-analysis-with-python-300h-pelo-freecodecamp-com-foco-em-numpy-pandas-matplotlib-seaborn-e-análise-estatística-else-earned-the-data-analysis-with-python-developer-certification-300h-from-freecodecamp-focused-on-numpy-pandas-matplotlib-seaborn-and-statistical-data-analysis-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Certificação Developer em Data Analysis with Python...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-conclusão-do-mba-em-data-science-e-analytics-pela-usp-esalq-com-monografia-quot-pair-trading-com-machine-learning-no-mercado-brasileiro-uma-comparação-com-a-abordagem-clássica-de-cointegração-quot-else-completed-mba-in-data-science-and-analytics-from-usp-esalq-with-monograph-quot-pair-trading-com-machine-learning-no-mercado-brasileiro-uma-comparação-com-a-abordagem-clássica-de-cointegração-quot-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Conclusão do MBA em Data Science e...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-início-do-mestrado-profissional-em-engenharia-de-produção-e-sistemas-computacionais-mesc-na-universidade-federal-fluminense-uff-com-pesquisa-em-pesquisa-operacional-e-otimização-combinatória-else-started-the-professional-master-39-s-in-production-engineering-and-computational-systems-mesc-at-universidade-federal-fluminense-uff-with-research-focused-on-operations-research-and-combinatorial-optimization-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Início do Mestrado Profissional em Engenharia de...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-certificado-profissional-google-ai-essentials-7-cursos-pelo-google-via-coursera-com-foco-em-ferramentas-de-ia-generativa-engenharia-de-prompts-e-fluxos-responsáveis-else-completed-the-google-ai-essentials-professional-certificate-7-courses-by-google-via-coursera-focused-on-generative-ai-tools-prompt-engineering-and-responsible-ai-workflows-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Certificado Profissional Google AI Essentials (7 cursos)...',
+          description: "",
+          section: "News",},{id: "news-if-site-active-lang-quot-pt-br-quot-publicação-do-artigo-científico-quot-pair-trading-com-machine-learning-no-mercado-brasileiro-uma-comparação-com-a-abordagem-clássica-de-cointegração-quot-na-revista-estratégias-e-soluções-rev-e-amp-s-doi-10-22167-2675-6528-202602302-https-doi-org-10-22167-2675-6528-202602302-else-publication-of-the-peer-reviewed-paper-quot-pair-trading-com-machine-learning-no-mercado-brasileiro-uma-comparação-com-a-abordagem-clássica-de-cointegração-quot-in-revista-estratégias-e-soluções-rev-e-amp-s-doi-10-22167-2675-6528-202602302-https-doi-org-10-22167-2675-6528-202602302-endif",
+          title: '{% if site.active_lang == &amp;quot;pt-br&amp;quot; %} Publicação do artigo científico *&amp;quot;Pair Trading com...',
+          description: "",
+          section: "News",},{id: "projects-fieldcopilot-field-research-logistics-routing-amp-spatial-quota-engine",
+          title: 'FieldCopilot: Field Research Logistics, Routing &amp;amp; Spatial Quota Engine',
+          description: "Field logistics engine and spatial analytics platform engineered to automate sampling planning, team routing, and quota compliance for publi...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/FieldCopilot/";
+            },},{id: "projects-financial-planning-amp-wealth-optimization-client-engine",
+          title: 'Financial Planning &amp;amp; Wealth Optimization Client Engine',
+          description: "Financial lifecycle modeling tool featuring cash flow simulations and tax drag optimization models across Brazilian investment funds and tax...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/FinPlanning/";
+            },},{id: "projects-longandshortr-statistical-arbitrage-amp-cointegration-engine-on-b3-in-r",
+          title: 'LongandShortR: Statistical Arbitrage &amp;amp; Cointegration Engine on B3 in R',
+          description: "Systematic quantitative algorithm coded in R for daily universe-wide Engle-Granger cointegration and Augmented Dickey-Fuller (ADF) screening...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/LongandShortR/";
+            },},{id: "projects-pergo-open-source-omnichannel-cpaas-platform-in-go-amp-nats-jetstream",
+          title: 'PerGo: Open-Source Omnichannel CPaaS Platform in Go &amp;amp; NATS JetStream',
+          description: "Self-hosted, open-source Omnichannel Communications Platform as a Service (CPaaS) built in Go 1.25+ and Echo v5. Unifies message delivery ac...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/PerGo/";
+            },},{id: "projects-agp-media-unified-media-transcription-ocr-amp-qualitative-nlp-toolkit",
+          title: 'agp-media: Unified Media Transcription, OCR &amp;amp; Qualitative NLP Toolkit',
+          description: "Modular command-line toolkit (CLI) built to process focus groups, in-depth interviews, and field survey data. Handles media conversion, audi...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/agp_media/";
+            },},{id: "projects-dataprofile-notebook-normalized-portfolio-telemetry-engine-in-go",
+          title: 'DataProfile: Notebook-Normalized Portfolio Telemetry Engine in Go',
+          description: "Portfolio telemetry and statistical visualization engine built in Go 1.23+ (standard library only, zero external dependencies) for data scie...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/dataprofile/";
+            },},{id: "projects-ecoar-ai-qualitative-research-amp-interview-platform-with-ent-orm-amp-pgvector",
+          title: 'Ecoar AI: Qualitative Research &amp;amp; Interview Platform with Ent ORM &amp;amp; pgvector',
+          description: "Qualitative research platform built in Go for conducting automated user interviews and thematic transcript analysis. Features multi-tenant i...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ecoar_ai/";
+            },},{id: "projects-combinatorial-optimization-under-cardinality-constraints-and-real-market-frictions-on-b3",
+          title: 'Combinatorial Optimization under Cardinality Constraints and Real Market Frictions on B3',
+          description: "Professional master&#39;s thesis formulating exact Mixed-Integer Quadratic Programming (MIQP) and Mixed-Integer Linear Programming (MILP) models...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/mesc_optimization/";
+            },},{id: "projects-pairs-trading-with-machine-learning-on-b3-usp-esalq-amp-revista-e-amp-s",
+          title: 'Pairs Trading with Machine Learning on B3 (USP/ESALQ &amp;amp; Revista E&amp;amp;S)',
+          description: "MBA thesis in Data Science and Analytics at USP/ESALQ and scientific paper published in Revista Estratégias e Soluções (Rev. E&amp;S). Implement...",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/pair_trading_ml/";
+            },},{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%70%61%62%6C%6F%64%69%65%67%6F%6F@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-whatsapp',
+        title: 'whatsapp',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://wa.me/5521979381580", "_blank");
+        },
+      },{
+        id: 'social-lattes',
+        title: 'Lattes',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://lattes.cnpq.br/2639308457750524", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0000-7422-980X", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/pablodiegoo", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/pablodiegoo", "_blank");
+        },
+      },{
+        id: 'social-kaggle',
+        title: 'Kaggle',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.kaggle.com/pablodiegoo", "_blank");
+        },
+      },{
+        id: 'social-instagram',
+        title: 'Instagram',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://instagram.com/pablodiegoo", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
