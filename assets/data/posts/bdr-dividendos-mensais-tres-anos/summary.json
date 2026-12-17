@@ -1,0 +1,343 @@
+{
+  "window": {
+    "start": "2023-12-01",
+    "end": "2026-12-16",
+    "months": 36,
+    "trading_days": 759
+  },
+  "audit": {
+    "observed_net_factor_mean": 0.6976,
+    "observed_net_factor_median": 0.699,
+    "colg34_gross_corrected_events": 12,
+    "months_covered": 36,
+    "itub4_div_events": 49
+  },
+  "main_1500_monthly": {
+    "total_invested": 54000.0,
+    "bdrs_reinv": {
+      "mkt_final": 60609.75168745578,
+      "div_cash_cum": 0.0,
+      "total_div_net": 1511.7609965874615,
+      "final_gross": 60609.75168745578,
+      "cost_basis": 55511.76099658746,
+      "ir_exit": 764.6986036302478,
+      "final_after_ir": 59845.05308382553,
+      "ret_pct": 12.240280902695888,
+      "ret_after_ir_pct": 10.824172377454676,
+      "xirr_pct": 7.532550332068022,
+      "xirr_after_ir_pct": 6.690081164378936
+    },
+    "bdrs_noreinv": {
+      "mkt_final": 58964.12258007884,
+      "div_cash_cum": 1487.8066566173634,
+      "total_div_net": 1487.8066566173634,
+      "final_gross": 60451.9292366962,
+      "cost_basis": 54000.0,
+      "ir_exit": 744.6183870118257,
+      "final_after_ir": 59707.31084968438,
+      "ret_pct": 11.948017104992982,
+      "ret_after_ir_pct": 10.569094166082182,
+      "xirr_pct": 7.3592611649030975,
+      "xirr_after_ir_pct": 6.537567289932234
+    },
+    "itub4_reinv": {
+      "mkt_final": 65923.42833379551,
+      "total_div_net": 5732.700007657154,
+      "final_gross": 65923.42833379551,
+      "cost_basis": 59732.70000765716,
+      "ir_exit": 928.6092489207534,
+      "final_after_ir": 64994.81908487476,
+      "ret_pct": 22.08042284036207,
+      "ret_after_ir_pct": 20.360776083101406,
+      "xirr_pct": 13.199052939848322,
+      "xirr_after_ir_pct": 12.231375839547109
+    },
+    "cdi_gross": {
+      "final_gross": 66450.27307829763,
+      "ret_pct": 23.05606125610673,
+      "xirr_pct": 13.744019448189382
+    },
+    "cdi_net": {
+      "final_after_ir": 64418.53515857574,
+      "ir_exit": 2031.7379197218906,
+      "ret_after_ir_pct": 19.293583626992117,
+      "xirr_after_ir_pct": 11.626194167072413
+    },
+    "ivvb11": {
+      "final_gross": 67062.66875631722,
+      "ir_exit": 1959.4003134475824,
+      "final_after_ir": 65103.26844286964,
+      "ret_pct": 24.190127326513355,
+      "ret_after_ir_pct": 20.561608227536365,
+      "xirr_pct": 14.373864363634803,
+      "xirr_after_ir_pct": 12.344862202400975
+    },
+    "divo11": {
+      "final_gross": 61629.36180990229,
+      "ir_exit": 1144.404271485344,
+      "final_after_ir": 60484.95753841695,
+      "ret_pct": 14.128447796115351,
+      "ret_after_ir_pct": 12.009180626698068,
+      "xirr_pct": 8.644881758984313,
+      "xirr_after_ir_pct": 7.395551247565113
+    }
+  },
+  "lump_1500": {
+    "total_invested": 1500.0,
+    "bdrs_reinv": {
+      "mkt_final": 1927.0594172734357,
+      "div_cash_cum": 0.0,
+      "total_div_net": 90.61143759371949,
+      "final_gross": 1927.0594172734357,
+      "cost_basis": 1590.6114375937195,
+      "ir_exit": 50.46719695195742,
+      "final_after_ir": 1876.5922203214782,
+      "ret_pct": 28.470627818229044,
+      "ret_after_ir_pct": 25.106148021431874,
+      "xirr_pct": 8.635599522373438,
+      "xirr_after_ir_pct": 7.6866276830454545
+    },
+    "bdrs_noreinv": {
+      "mkt_final": 1829.3308865245044,
+      "div_cash_cum": 88.4537802225816,
+      "total_div_net": 88.4537802225816,
+      "final_gross": 1917.784666747086,
+      "cost_basis": 1500.0,
+      "ir_exit": 49.39963297867566,
+      "final_after_ir": 1868.3850337684103,
+      "ret_pct": 27.852311116472393,
+      "ret_after_ir_pct": 24.55900225122736,
+      "xirr_pct": 8.462458054624078,
+      "xirr_after_ir_pct": 7.530692480419676
+    },
+    "itub4_reinv": {
+      "mkt_final": 2429.980111395117,
+      "total_div_net": 373.43353176827037,
+      "final_gross": 2429.980111395117,
+      "cost_basis": 1873.4335317682703,
+      "ir_exit": 83.48198694402701,
+      "final_after_ir": 2346.49812445109,
+      "ret_pct": 61.99867409300781,
+      "ret_after_ir_pct": 56.43320829673932,
+      "xirr_pct": 17.291727010722468,
+      "xirr_after_ir_pct": 15.943889260001399
+    },
+    "cdi_net": {
+      "final_after_ir": 2070.1350188896213,
+      "ir_exit": 100.61206215699212,
+      "ret_after_ir_pct": 38.009001259308086,
+      "xirr_after_ir_pct": 11.238576196587447
+    },
+    "ivvb11": {
+      "final_gross": 2689.621765895029,
+      "ir_exit": 178.44326488425435,
+      "final_after_ir": 2511.1785010107747,
+      "ret_pct": 79.30811772633528,
+      "ret_after_ir_pct": 67.41190006738498,
+      "xirr_pct": 21.295176505206705,
+      "xirr_after_ir_pct": 18.5732751790031
+    },
+    "divo11": {
+      "final_gross": 2029.1065004612562,
+      "ir_exit": 79.36597506918844,
+      "final_after_ir": 1949.7405253920679,
+      "ret_pct": 35.27376669741709,
+      "ret_after_ir_pct": 29.982701692804525,
+      "xirr_pct": 10.50479589228276,
+      "xirr_after_ir_pct": 9.05667418967725
+    }
+  },
+  "lump_300": {
+    "total_invested": 300.0,
+    "bdrs_reinv_final": 385.41,
+    "bdrs_noreinv_final": 383.56,
+    "bdrs_noreinv_divs": 17.69,
+    "lots_100_1m": {
+      "total_invested": 300.0,
+      "mkt_final": 159.68000030517578,
+      "idle_cash": 183.10780286987307,
+      "final_total": 342.78780317504885,
+      "divs_received_total": 7.17779875,
+      "zero_buy_months": {
+        "MCDC34.SA": 0,
+        "COLG34.SA": 0,
+        "MDLZ34.SA": 1
+      },
+      "ret_pct": 14.262601058349622,
+      "xirr_pct": 4.506664408530103,
+      "shares_adj": {
+        "MCDC34.SA": 1,
+        "COLG34.SA": 1,
+        "MDLZ34.SA": 0
+      }
+    }
+  },
+  "integer_lots_36m": {
+    "lots_500_36m": {
+      "total_invested": 54000.0,
+      "mkt_final": 60510.81002807617,
+      "idle_cash": 82.86511451020502,
+      "final_total": 60593.67514258638,
+      "divs_received_total": 1502.00504905,
+      "zero_buy_months": {
+        "MCDC34.SA": 0,
+        "COLG34.SA": 0,
+        "MDLZ34.SA": 0
+      },
+      "ret_pct": 12.210509523308112,
+      "xirr_pct": 7.51491207256959,
+      "shares_adj": {
+        "MCDC34.SA": 239,
+        "COLG34.SA": 270,
+        "MDLZ34.SA": 326
+      }
+    },
+    "lots_100_36m": {
+      "total_invested": 10800.0,
+      "mkt_final": 11946.510005950928,
+      "idle_cash": 157.08418739589837,
+      "final_total": 12103.594193346826,
+      "divs_received_total": 293.674168475,
+      "zero_buy_months": {
+        "MCDC34.SA": 0,
+        "COLG34.SA": 0,
+        "MDLZ34.SA": 13
+      },
+      "ret_pct": 12.07031660506319,
+      "xirr_pct": 7.431811761634933,
+      "shares_adj": {
+        "MCDC34.SA": 47,
+        "COLG34.SA": 53,
+        "MDLZ34.SA": 65
+      }
+    }
+  },
+  "risk_metrics_twr": {
+    "cdi_gross": {
+      "label": "CDI (Bruto)",
+      "cagr_pct": 13.067466423907659,
+      "vol_pct": 0.09792905977014574,
+      "mdd_pct": 0.0,
+      "peak_date": "2023-12-04",
+      "trough_date": "2023-12-04",
+      "sharpe": 0.0,
+      "sortino": 0.0,
+      "calmar": 0.0
+    },
+    "cdi_net": {
+      "label": "CDI Líq. (15% IR)",
+      "cagr_pct": 11.004016956052842,
+      "vol_pct": 0.08323970080462388,
+      "mdd_pct": 0.0,
+      "peak_date": "2023-12-04",
+      "trough_date": "2023-12-04",
+      "sharpe": -125.44275799726847,
+      "sortino": -15.74906823295949,
+      "calmar": 0.0
+    },
+    "bdrs": {
+      "label": "3 BDRs",
+      "cagr_pct": 9.082421334825286,
+      "vol_pct": 20.595186455408868,
+      "mdd_pct": -27.028827743933014,
+      "peak_date": "2025-03-10",
+      "trough_date": "2026-10-05",
+      "sharpe": -0.07175279839343955,
+      "sortino": -0.1045046314574586,
+      "calmar": 0.336027201063648
+    },
+    "divo11": {
+      "label": "DIVO11",
+      "cagr_pct": 10.895998728327005,
+      "vol_pct": 17.43324339854553,
+      "mdd_pct": -21.30361382329791,
+      "peak_date": "2026-10-09",
+      "trough_date": "2026-12-15",
+      "sharpe": -0.022875274972203805,
+      "sortino": -0.03079785255581041,
+      "calmar": 0.5114624597828092
+    },
+    "ivvb11": {
+      "label": "IVVB11",
+      "cagr_pct": 22.118298235800605,
+      "vol_pct": 16.06696092527127,
+      "mdd_pct": -20.474595141034147,
+      "peak_date": "2024-12-26",
+      "trough_date": "2025-04-04",
+      "sharpe": 0.5592286979062917,
+      "sortino": 0.8358027596977358,
+      "calmar": 1.0802801268325073
+    },
+    "itub4": {
+      "label": "ITUB4",
+      "cagr_pct": 18.316349947234812,
+      "vol_pct": 24.141520862004683,
+      "mdd_pct": -25.42335099490841,
+      "peak_date": "2026-10-09",
+      "trough_date": "2026-12-15",
+      "sharpe": 0.3091884369128115,
+      "sortino": 0.44260056401654485,
+      "calmar": 0.7204538044926913
+    }
+  },
+  "correlations": {
+    "bdrs_vs_usdbrl": -0.0138,
+    "bdrs_vs_ivvb11": 0.2819,
+    "bdrs_vs_divo11": -0.2735,
+    "bdrs_vs_itub4": -0.267,
+    "beta_bdrs_ivvb11": 0.3614,
+    "beta_bdrs_usdbrl": -0.0209
+  },
+  "fx_usdbrl": {
+    "start": 4.9231,
+    "end": 5.7215,
+    "return_pct": 16.22
+  },
+  "decomposition": [
+    {
+      "bdr": "MCDC34.SA",
+      "us_ticker": "MCD",
+      "label": "McDonald's (MCDC34)",
+      "bdr_start": 69.7699966430664,
+      "bdr_end": 81.2300033569336,
+      "bdr_div_net": 4.037968,
+      "bdr_price_ret_pct": 16.42540814856992,
+      "bdr_total_ret_pct": 22.212950350496175,
+      "us_start": 285.9599914550781,
+      "us_end": 279.0,
+      "us_div_gross": 21.459999999999997,
+      "us_price_ret_pct": -2.4339039246934258,
+      "us_total_ret_pct": 5.070642389916169
+    },
+    {
+      "bdr": "COLG34.SA",
+      "us_ticker": "CL",
+      "label": "Colgate (COLG34)",
+      "bdr_start": 54.29999923706055,
+      "bdr_end": 78.44999694824219,
+      "bdr_div_net": 3.13983075,
+      "bdr_price_ret_pct": 44.47513453130754,
+      "bdr_total_ret_pct": 50.257511684375736,
+      "us_start": 77.16999816894531,
+      "us_end": 94.25,
+      "us_div_gross": 6.150000000000001,
+      "us_price_ret_pct": 22.13295611807855,
+      "us_total_ret_pct": 30.102374474855043
+    },
+    {
+      "bdr": "MDLZ34.SA",
+      "us_ticker": "MDLZ",
+      "label": "Mondelez (MDLZ34)",
+      "bdr_start": 58.20000076293945,
+      "bdr_end": 61.09000015258789,
+      "bdr_div_net": 3.5623270000000007,
+      "bdr_price_ret_pct": 4.965634625023463,
+      "bdr_total_ret_pct": 11.0864713145453,
+      "us_start": 70.69999694824219,
+      "us_end": 62.59000015258789,
+      "us_div_gross": 5.675000000000001,
+      "us_price_ret_pct": -11.47100020611237,
+      "us_total_ret_pct": -3.4441257436501838
+    }
+  ]
+}

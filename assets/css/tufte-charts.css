@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Tufte Charts — Reusable Editorial SVG Visualization Styles (DESIGN.md)
+   ========================================================================== */
+
+:root {
+  --tc-ink: #0F172A;
+  --tc-ink-2: #334155;
+  --tc-muted: #475569;
+  --tc-caption: #64748B;
+  --tc-axis: #94A3B8;
+  --tc-rule: #E2E8F0;
+  --tc-surface-tip: rgba(255, 255, 255, 0.97);
+  --tc-tip-border: #CBD5E1;
+
+  --tc-primary: #1E3A8A;
+  --tc-accent: #2563EB;
+  --tc-teal: #0F766E;
+  --tc-amber: #B45309;
+  --tc-negative: #BE123C;
+  --tc-purple: #6D28D9;
+  --tc-neutral: #64748B;
+}
+
+html[data-theme="dark"],
+html.dark {
+  --tc-ink: #F8FAFC;
+  --tc-ink-2: #CBD5E1;
+  --tc-muted: #94A3B8;
+  --tc-caption: #94A3B8;
+  --tc-axis: #64748B;
+  --tc-rule: #1F2937;
+  --tc-surface-tip: rgba(15, 23, 42, 0.97);
+  --tc-tip-border: #334155;
+
+  --tc-primary: #60A5FA;
+  --tc-accent: #93C5FD;
+  --tc-teal: #2DD4BF;
+  --tc-amber: #FBBF24;
+  --tc-negative: #FB7185;
+  --tc-purple: #A78BFA;
+  --tc-neutral: #94A3B8;
+}
+
+.tufte-figure {
+  margin: 2.25rem 0;
+  padding: 0;
+  background: transparent;
+  position: relative;
+}
+
+.tufte-header {
+  margin-bottom: 0.65rem;
+}
+
+.tufte-title {
+  font-family: 'Source Serif 4', Charter, 'Bitstream Charter', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tc-ink);
+  letter-spacing: -0.01em;
+}
+
+.tufte-subtitle {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--tc-muted);
+  margin-top: 0.2rem;
+}
+
+.tufte-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.15rem;
+  margin: 0.35rem 0 0.55rem 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--tc-ink-2);
+}
+
+.tufte-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  user-select: none;
+}
+
+.tufte-legend-item.is-dimmed {
+  opacity: 0.35;
+}
+
+.tufte-legend-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 3px;
+  border-radius: 1px;
+  flex-shrink: 0;
+}
+
+.tufte-legend-swatch.is-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.tufte-legend-val {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+  color: var(--tc-muted);
+}
+
+.tufte-chart-mount {
+  position: relative;
+  width: 100%;
+  min-height: 180px;
+}
+
+.tufte-chart-mount svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.tufte-axis-text {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  fill: var(--tc-muted);
+}
+
+.tufte-label-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  transition: opacity 0.15s ease;
+}
+
+.tufte-value-text {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.tufte-anno-text {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  fill: var(--tc-muted);
+}
+
+.tufte-axis-title {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--tc-ink-2);
+}
+
+.tufte-series-group {
+  transition: opacity 0.15s ease;
+}
+
+.tufte-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  background: var(--tc-surface-tip);
+  border: 1px solid var(--tc-tip-border);
+  border-radius: 4px;
+  padding: 0.45rem 0.65rem;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
+  z-index: 30;
+  min-width: 155px;
+  max-width: 260px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--tc-ink);
+}
+
+.tufte-tooltip-title {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tc-muted);
+  border-bottom: 1px solid var(--tc-rule);
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.3rem;
+}
+
+.tufte-tooltip-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.08rem 0;
+}
+
+.tufte-tooltip-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--tc-ink-2);
+  white-space: nowrap;
+}
+
+.tufte-tooltip-val {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--tc-ink);
+}
+
+.tufte-caption {
+  margin-top: 0.45rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--tc-rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--tc-caption);
+}
+
+.tufte-source {
+  font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--tc-muted);
+}
+
+.tufte-error {
+  padding: 0.85rem 1rem;
+  border-left: 2px solid var(--tc-negative);
+  font-size: 0.85rem;
+  color: var(--tc-muted);
+}
