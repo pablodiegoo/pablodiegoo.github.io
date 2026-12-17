@@ -20,6 +20,7 @@
 <script>
   window.__AL_MATH_ENABLED__ = {{ page.math | default: false | jsonify }};
 </script>
+<script defer src="{{ '/assets/js/mathjax-guard.js' | relative_url | bust_file_cache }}"></script>
 <style>
   :root {
     --max-content-width: {{ site.max_width | default: '930px' }};
