@@ -374,8 +374,8 @@ jekyll-archives:
       tags: "/blog/:type/:name/"
       categories: "/blog/:type/:name/"
 
-display_tags: ["data-science", "econometria", "regressao", "machine-learning", "gis", "consultoria"] # these tags will be displayed on the front page of your blog
-display_categories: ["relatorios"] # these categories will be displayed on the front page of your blog
+display_tags: ["data-science", "econometria", "regressao", "machine-learning", "gis", "consultoria", "tributacao", "reforma-tributaria"] # these tags will be displayed on the front page of your blog
+display_categories: ["relatorios", "mercados", "tributacao"] # these categories will be displayed on the front page of your blog
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar
